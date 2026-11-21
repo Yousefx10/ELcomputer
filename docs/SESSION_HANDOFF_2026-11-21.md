@@ -1,6 +1,6 @@
 # Session handoff — 21 November 2026
 
-Read this first in a new conversation. It covers the session of 15–21 November 2026 (E411 to E418) and
+Read this first in a new conversation. It covers the session of 15–21 November 2026 (E411 to E419) and
 everything still open. Older history stays in [the main handoff](HANDOFF_2026-11-09.md), the
 [master roadmap](ELCOMPUTER_MASTER_ROADMAP.md), `PROJECT_STATE.md` and `CODEX_HANDOFF.md`.
 
@@ -11,10 +11,10 @@ This repository is **public**. Server access, keys and other private details are
 
 | Item | Value |
 |---|---|
-| App release | `ff1f2476ba6ad41b` (release78, E418), installed 21 Nov 13:39 UTC |
-| Source | `eefcf7c` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
-| Database schema | 157, latest migration `20261121100000_order_direct_deliver` (E418) |
-| Rollback | point `current` at release77 `655cb98159cf8328` and restart (the database can stay at 157) |
+| App release | `04d423144d6d8659` (release79, E419), installed 21 Nov 15:29 UTC |
+| Source | `b5254d5` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
+| Database schema | 159, latest migration `20261122110000_order_delivered_messages` (E419) |
+| Rollback | point `current` at release78 `ff1f2476ba6ad41b` and restart (database can stay at 159; turn off the delivered SMS/email) |
 | Docs branch | `claude/handoffs-20261108` in this checkout (local, not pushed) |
 | Server drop-ins added this session | `zz-shutdown.conf` (`NITRO_SHUTDOWN_TIMEOUT=5000`), `zz-google-signin.conf` (Google client ID) |
 | Monitor | WARNING with the usual payment-verification exceptions; no critical alerts |
@@ -33,6 +33,7 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 | E415 | release75 `30500193bb702bdb` | Google's own sign-in button (GOOGLE-BUTTON-01); turned on 19 Nov 14:40 UTC |
 | E416 | release76 `c2a271c8f5c008f0` | Google button dark-mode fix (no white band behind Google's frame) |
 | E417 | release77 `655cb98159cf8328` | DASH-R7C: one-page product editor, Add product on the same layout, Scan item unit on the kit |
+| E419 | release79 `04d423144d6d8659` (schema 159) | PDC booking recovery (automatic check every 5 min, rebook once); delivered SMS and email (on) |
 | E418 | release78 `ff1f2476ba6ad41b` (schema 157) | Edit orders -> Delivered: close an order another courier delivered; Daftra records COD cash once; PDC untouched |
 
 ### Order cancel (E414), as the owner decided
@@ -67,8 +68,8 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 
 1. SMS > Order notifications > **Order cancelled**: turn it on (it is off).
 2. Email > Templates: turn on Supabase's **Send Email hook** and paste its secret (E413).
-3. **PDC-UNCERTAIN-01**: press Reconcile on the two "uncertain" bookings from 12 and 14 Nov; if PDC has no
-   booking, press No booking at PDC, then book again.
+3. **PDC-UNCERTAIN-01**: the 12 Nov booking was released and rebooked on 21 Nov. The 14 Nov one (shown in the alerts
+   bell) is too old for the automatic rebook: press Reconcile; if PDC has no booking, No booking at PDC, then book again.
 4. Daftra jobs: press **Retry** on the cancelled-order job (the new code treats the missing invoice as done)
    and on the stock job.
 5. Daftra test leftovers: empty the Daftra trash (draft invoice 434), then delete client 579.
@@ -90,24 +91,24 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
    `dashboard-access` 1, `dashboard-reads` 1, `daftra-erp-database` 2, `quick-setup-progress` 1,
    `system-reset-compatibility` 8, `system-reset-database` 12; `private-packing-videos` needs ffmpeg.
 7. Unknown until the first real card cancel: whether Daftra deletes an invoice that still has a payment.
-8. The wallet switch (`wallet-switch-e399`) must read `../release78` and expect schema 157 before its next use.
-9. Offered after E418: an SMS or email to the customer when staff mark an order Delivered (none is sent today).
+8. The wallet switch (`wallet-switch-e399`) must read `../release79` and expect schema 159 before its next use.
+9. Delivered SMS/email: done in E419 (on). PDC booking recovery: done in E419 (PDC-UNCERTAIN-01 follow-up).
 
 ## 5. How releases work
 
-App code: `../product-modern-20261107/source`. Work in a worktree branch (for example `work-order-deliver`, now on
-branch `order-deliver` at `eefcf7c`); start new work from `product-modern`.
+App code: `../product-modern-20261107/source`. Work in a worktree branch (for example `work-pdc-recovery`, now on
+branch `pdc-recovery` at `b5254d5`); start new work from `product-modern`.
 
-**App-only release** (copy `release-tools/make-release77.py` and `build-release77.sh` as release79: predecessor
-`ff1f2476ba6ad41b`, base `eefcf7c`, previous artifact `release78/artifact`; lift every 156 to 157):
+**App-only release** (copy `release-tools/make-release77.py` and `build-release77.sh` as release80: predecessor
+`04d423144d6d8659`, base `b5254d5`, previous artifact `release79/artifact`; lift every 156 to 159):
 
-1. `release-tools/build-release79.sh <full commit>` (generate scripts, typecheck, build, package).
-2. In `release79/`: `node qualify.mjs run first` → `COMPILED_RETAINED_ARTIFACT_PASS`.
+1. `release-tools/build-release80.sh <full commit>` (generate scripts, typecheck, build, package).
+2. In `release80/`: `node qualify.mjs run first` → `COMPILED_RETAINED_ARTIFACT_PASS`.
 3. `node operator.mjs prepare`, `check`, `approve '<owner words>'`, `apply`, `verify` (twice: the second
    after the next natural monitor run, every 5 minutes).
 4. Fast-forward `product-modern`, then update the roadmap, both handoffs, the continuation brief and the plan.
 
-**Migration release**: the `make-release78.py` pattern (from release74's scripts). List each patched
+**Migration release**: the `make-release79.py` pattern (from release78's scripts; several migrations allowed). List each patched
 function in CHANGED; the operator hashes every other function.
 
 Rules:

@@ -9,10 +9,54 @@ website/database/provider access, import, deployment or push occurred.
 
 Earlier current-v3 exports have different plaintext digests and cannot replace
 the approved primary by filename/count alone. Catalog, core history and selected
-family imports remain consumed. E418 is the latest release: Edit orders -> Delivered (ORDER-DELIVER-01), live as release78 ff1f2476ba6ad41b (one migration, schema 157). Before it, E417 (the one-page product editor, release77 655cb98159cf8328). Before it, E416 (the Google button's dark-mode fix, release76 c2a271c8f5c008f0). Before it, E415 (Google's own sign-in button on the login page, GOOGLE-BUTTON-01; on since 19 Nov 14:40 UTC, Google now names elcomputer.net; release75 30500193bb702bdb). Before it, E414 (order cancel, release74 03177fdbf9e6de8a, schema 156). Next: DASH-R7D (orders follow-ups). The wallet switch must now point at release78 and check schema 157. Before it, E413 (email templates, Supabase email hook, Google sign-in switch; release73 eb04b8939f536ec8, schema 155), E412 (bill logo, release72 110af678bd4a95e2), E411 (Settings pages redesign, release71 fe19492976b6d80f), E410 (Daftra stock refresh keeps an unknown cost empty; release70 7577f4da61249bbe, schema 154), E409 (Daftra jobs that need a person, shared Daftra products; release69 c01bc876e6ddfddd, schema 153), E408 (Payments rebuilt around open cases and the alerts bell, release68 b2e67e3585bb44ce, schema 153), E407 (store name in the menu, release67 5d9cd84582b451a7), E406 (menu, Settings menu, Quick Setup; release66 9f7526e3145e50a1), E405 (Meta Purchase for cash orders when placed, Sales report breakdown; release65 20b74d959d8fe18b, schema 152), E404 (customer account changes need users.manage, release64 323a3854a7d59f91, app only), E403 (Edit orders courier panel and the "no booking at PDC" release as release63 5ac5d29991c7e7a4, schema 150; TESTproduct2026 deleted; the 23 Oct test order completed), E402 (item tracking and the Hot offers look as release62 d556a53daca1bfac, schema 149), E401 (Meta tracking as release61 dda84e69ed01604a), E400 (Import / Export as release60 647ed8a54ca140c4), E399 (Paymob mobile wallets live as release59 9c2eff838f163fc9, schema 148; wallets closed again after Paymob refused the in_store UIG 5904481; waiting for an online UIG integration) and E398 (wallet with card and Apple Pay, coverage setting, old-password fix, full-delivery governorates, Daftra button route, green Hot offers live as release58 5827bfd63032aab4, schema 148). E397 put 513 old customers on the new site with 13 wallets (1,069 EGP); E396 was the plan. Start with docs/HANDOFF_2026-11-09.md;
+family imports remain consumed. E419 is the latest release: PDC booking recovery and the delivered SMS/email, live as release79 04d423144d6d8659 (two migrations, schema 159). Before it, E418 (Edit orders -> Delivered, release78 ff1f2476ba6ad41b, schema 157). Before it, E417 (the one-page product editor, release77 655cb98159cf8328). Before it, E416 (the Google button's dark-mode fix, release76 c2a271c8f5c008f0). Before it, E415 (Google's own sign-in button on the login page, GOOGLE-BUTTON-01; on since 19 Nov 14:40 UTC, Google now names elcomputer.net; release75 30500193bb702bdb). Before it, E414 (order cancel, release74 03177fdbf9e6de8a, schema 156). Next: DASH-R7D (orders follow-ups). The wallet switch must now point at release79 and check schema 159. Before it, E413 (email templates, Supabase email hook, Google sign-in switch; release73 eb04b8939f536ec8, schema 155), E412 (bill logo, release72 110af678bd4a95e2), E411 (Settings pages redesign, release71 fe19492976b6d80f), E410 (Daftra stock refresh keeps an unknown cost empty; release70 7577f4da61249bbe, schema 154), E409 (Daftra jobs that need a person, shared Daftra products; release69 c01bc876e6ddfddd, schema 153), E408 (Payments rebuilt around open cases and the alerts bell, release68 b2e67e3585bb44ce, schema 153), E407 (store name in the menu, release67 5d9cd84582b451a7), E406 (menu, Settings menu, Quick Setup; release66 9f7526e3145e50a1), E405 (Meta Purchase for cash orders when placed, Sales report breakdown; release65 20b74d959d8fe18b, schema 152), E404 (customer account changes need users.manage, release64 323a3854a7d59f91, app only), E403 (Edit orders courier panel and the "no booking at PDC" release as release63 5ac5d29991c7e7a4, schema 150; TESTproduct2026 deleted; the 23 Oct test order completed), E402 (item tracking and the Hot offers look as release62 d556a53daca1bfac, schema 149), E401 (Meta tracking as release61 dda84e69ed01604a), E400 (Import / Export as release60 647ed8a54ca140c4), E399 (Paymob mobile wallets live as release59 9c2eff838f163fc9, schema 148; wallets closed again after Paymob refused the in_store UIG 5904481; waiting for an online UIG integration) and E398 (wallet with card and Apple Pay, coverage setting, old-password fix, full-delivery governorates, Daftra button route, green Hot offers live as release58 5827bfd63032aab4, schema 148). E397 put 513 old customers on the new site with 13 wallets (1,069 EGP); E396 was the plan. Start with docs/HANDOFF_2026-11-09.md;
 the earlier general Claude guide now points to it. Existing text/work is preserved.
 Next: Claude selects the requested missing content and performs a bounded offline
 projection before proposing any new, separately approved production delta.
+
+# E419 — PDC BOOKING RECOVERY (PDC-RECOVER-01) AND DELIVERED SMS/EMAIL (ORDER-DELIVERED-MSG-01), LIVE as release79 04d423144d6d8659 (two migrations, schema 159) — 21 November 2026
+
+Owner: a 12 Nov order sat "Booking requires REF reconciliation" for nine days; "check ... why this order didn't request
+AWB from PDC ... make sure it never happens again". Findings (read-only): Edit orders Confirm booked PDC 5 times; the
+12 and 14 Nov bookings ended uncertain on their first attempt and PDC later had no booking for them; the cause was not
+recorded because every booking error (also failures before anything was sent) became "uncertain". The 12 Nov order was
+released and booked again by staff on 21 Nov 13:46 UTC. Owner choice: "Book again automatically". Then: "plan for send
+customer SMS or email when order marked as delivered"; choices: SMS and email, every delivered order, on at release.
+Release words: "Commit and build" (answer to "Ship both as release79, with migrations 158 and 159?").
+
+**Change.** Commit `b5254d5` (branch `pdc-recovery` from `eefcf7c`). Not pushed.
+- Migration `20261122100000_pdc_booking_recovery` (158): `shipping_order_jobs` gains `uncertain_reason`, `recheck_at`,
+  `rechecks`; private `pdc_booking_recoveries` log; service-only `shipping_order_not_sent`, `shipping_order_uncertain`,
+  `shipping_uncertain_due`, `shipping_order_auto_recover`, `shipping_order_auto_release` (released once per order, only
+  1 h to 1 day after the request).
+- App: a failure before the request leaves is "not sent" (reason kept, Book again at once); PDC's clear HTTP refusals
+  (400/401/403/404/405/413/415/422/429) are rejections; other failures stay uncertain with a reason (timeout, network,
+  server error, unreadable, unexpected reply). A Nitro task every 5 minutes (server only: needs the PDC tracking worker
+  flag; `NUXT_PDC_BOOKING_RECOVERY_ENABLED=false` turns it off) looks the REF up at PDC: one booking -> AWB and label
+  attached; none an hour after the request and within a day -> released and booked again; anything else waits.
+  Courier panel shows the reason; alerts bell "Courier bookings to check" counts failed or 2-hour-old unclear bookings
+  of open orders.
+- Migration `20261122110000_order_delivered_messages` (159): SMS rule "delivered" (on) with template "Order
+  {{order_number}} was delivered. Thank you." / AR; captured when an order becomes Completed or Delivered from an open
+  status, skipped when PDC delivered it and the `pdc_delivered` rule is on; dropped at send time if reopened. Email
+  `order_delivered` (EN/AR built-in, editable) with its own switch `order_email_settings.delivered_enabled` (on), saved
+  by `order_email_delivered_save` (Email > Templates "Send"); dropped at send time if reopened or switched off.
+
+**Checks.** New `pdc-booking-recovery-native` 10 pass; new `order-delivered-messages-native` and the added
+`order-email-notifications` cases pass; `dashboard-order-panel-browser` and `dashboard-email-templates-browser` 36 pass.
+PDC, SMS and email suites: the same failures as the live commit (5 PDC/reverse-logistics, 8 SMS/email), none new;
+`sms-api` updated for the fifth order event. Typecheck and build pass; the task is registered (`*/5 * * * *`).
+
+**Release (21 Nov, 15:23–15:41 UTC).** `make-release79.py` (release78's migration scripts; predecessor `ff1f2476ba6ad41b`,
+base `eefcf7c`, previous artifact `release78/artifact`; two migrations, 7 added and 3 changed functions). Qualify
+`COMPILED_RETAINED_ARTIFACT_PASS` (16084 assets, 19 API checks); preflight passed 15:27; `E419_SCHEMA159_COMMITTED`
+15:29:33; `E419_INSTALLED` 15:29:49 (one restart, pause 4.7 s, no provider calls); verify `E419_AWAITING_NATURAL_MON`
+15:30:07 (`MIGRATED_SCHEMA159`), `E419_INSTALLED_NATURAL_MON_PASS` 15:40:25. Live read-only check 15:39: the task ran at 15:30:00 and checked the
+14 Nov booking once (next 16:30); it is older than a day, so it waits for staff (no recoveries yet); both delivered
+rules on. Source `product-modern` fast-forwarded to `b5254d5`.
+
+**Rollback.** Point `current` at release78 `ff1f2476ba6ad41b` and restart; the database can stay at 159 (turn off the
+delivered SMS rule and email until the new app is back).
 
 # E418 — EDIT ORDERS -> DELIVERED (ORDER-DELIVER-01), LIVE as release78 ff1f2476ba6ad41b (one migration, schema 157) — 21 November 2026
 
