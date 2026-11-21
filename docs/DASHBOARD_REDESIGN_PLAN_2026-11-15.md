@@ -4,7 +4,7 @@ The owner asked for a complete redesign of the Dashboard: look, UX, logic and mi
 This plan checks what the first plan ([DASHBOARD_REFRESH_PLAN_2026-11-09.md](DASHBOARD_REFRESH_PLAN_2026-11-09.md))
 delivered, lists what is left, and proposes the next releases. Each release needs the owner's OK.
 
-Live now: release80 `90babf158301b480`, commit `35fd2f7`, schema 160 (E420 Products > Bundles, PRODUCT-SETS-01; E417 was the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
+Live now: release81 `5f5dd7fd92b64836`, commit `017ffd4`, schema 161 (E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
 "Check with Paymob" waits for a legacy Paymob API key on the server.
 
 ## 1. What is done (live)
@@ -25,6 +25,7 @@ Live now: release80 `90babf158301b480`, commit `35fd2f7`, schema 160 (E420 Produ
 | Settings pages on the kit, one save bar per page, logo checkerboard (DASH-R7B, DASH-LOGO-01) | E411 |
 | Product editor and Add product on one page, Scan item unit on the kit (DASH-R7C) | E417 |
 | Products > Bundles: bundles, suggestions, automatic bundles, bundle discount (PRODUCT-SETS-01) | E420 |
+| Order History, orders export, customer delete check, Returns and claims on the kit (DASH-R7D) | E421 |
 
 ## 2. What is not done
 
@@ -202,7 +203,7 @@ Tailwind grey/slate colours, so they look a little apart from group A. A header 
 
 | Screen | Files | State |
 |---|---|---|
-| Returns and claims | `commerce/ReturnsTab.vue` (list only in R6); `after-sales/Center`, `Detail`, `ClaimForm`, `Communications`, `CommunicationSettings`, `ReverseLogistics`, `Timeline`, `EvidencePicker` | Detail, form and timeline never touched by Claude |
+| Returns and claims | Done in E421 (staff side). Still old on the customer account: `ClaimForm`, `EvidencePicker` | Customer side only |
 | CRM Calls and tickets | `crm/ActivitiesTab.vue` (tiles only in R6), `ActivityDialog`, `ContactPicker`, `Pagination` | Dialog, picker and paging never touched |
 | Dashboard login | `pages/dashboard/login.vue` | Never touched |
 | Small pieces | `PageIntro`, `products/ListFilter`, `FileDetailsPanel`, `FileViewToggle`, `ShipmentTracking`, `ShippingLabelPreview`, `OrderCodCash`, `catalog/BrandPageEditor` | Never touched |
@@ -273,3 +274,9 @@ claim page in staff mode; order History; Export panel; delete refusal; EN/AR × 
 as for E420. Screenshots before asking to release. Release: `make-release80.py` pattern (one migration, 160 -> 161).
 
 **Deferred:** DASH-DIRECT-SERIAL-01 (serial scan in Edit orders) until item tracking is used.
+
+**Done 21 November as E421.** Live as release81 `5f5dd7fd92b64836` (commit `017ffd4`, schema 161). Built as planned
+except: the claims list filters by status and type in one row (no per-status counts; the API has none); the claim
+page puts Staff actions first in the side column. Checks: `order-history-native` 4/4, `order-history-routes-native`
+3/3, `dashboard-r7d` 3/3, `dashboard-r7d-browser` 32/32, `dashboard-returns-browser` 10/10 (caught a phone-width
+overflow, fixed); regression set equal to the live baseline. Contract: `docs/order-history.md` (app repo).

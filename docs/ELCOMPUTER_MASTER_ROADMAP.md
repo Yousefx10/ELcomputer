@@ -9,19 +9,45 @@ website/database/provider access, import, deployment or push occurred.
 
 Earlier current-v3 exports have different plaintext digests and cannot replace
 the approved primary by filename/count alone. Catalog, core history and selected
-family imports remain consumed. E420 is the latest release: product bundles (PRODUCT-SETS-01), live as release80 90babf158301b480 (one migration, schema 160). Before it, E419 (PDC booking recovery and the delivered SMS/email, release79 04d423144d6d8659, schema 159). Before it, E418 (Edit orders -> Delivered, release78 ff1f2476ba6ad41b, schema 157). Before it, E417 (the one-page product editor, release77 655cb98159cf8328). Before it, E416 (the Google button's dark-mode fix, release76 c2a271c8f5c008f0). Before it, E415 (Google's own sign-in button on the login page, GOOGLE-BUTTON-01; on since 19 Nov 14:40 UTC, Google now names elcomputer.net; release75 30500193bb702bdb). Before it, E414 (order cancel, release74 03177fdbf9e6de8a, schema 156). Next: DASH-R7D (orders follow-ups). The wallet switch must now point at release80 and check schema 160. Before it, E413 (email templates, Supabase email hook, Google sign-in switch; release73 eb04b8939f536ec8, schema 155), E412 (bill logo, release72 110af678bd4a95e2), E411 (Settings pages redesign, release71 fe19492976b6d80f), E410 (Daftra stock refresh keeps an unknown cost empty; release70 7577f4da61249bbe, schema 154), E409 (Daftra jobs that need a person, shared Daftra products; release69 c01bc876e6ddfddd, schema 153), E408 (Payments rebuilt around open cases and the alerts bell, release68 b2e67e3585bb44ce, schema 153), E407 (store name in the menu, release67 5d9cd84582b451a7), E406 (menu, Settings menu, Quick Setup; release66 9f7526e3145e50a1), E405 (Meta Purchase for cash orders when placed, Sales report breakdown; release65 20b74d959d8fe18b, schema 152), E404 (customer account changes need users.manage, release64 323a3854a7d59f91, app only), E403 (Edit orders courier panel and the "no booking at PDC" release as release63 5ac5d29991c7e7a4, schema 150; TESTproduct2026 deleted; the 23 Oct test order completed), E402 (item tracking and the Hot offers look as release62 d556a53daca1bfac, schema 149), E401 (Meta tracking as release61 dda84e69ed01604a), E400 (Import / Export as release60 647ed8a54ca140c4), E399 (Paymob mobile wallets live as release59 9c2eff838f163fc9, schema 148; wallets closed again after Paymob refused the in_store UIG 5904481; waiting for an online UIG integration) and E398 (wallet with card and Apple Pay, coverage setting, old-password fix, full-delivery governorates, Daftra button route, green Hot offers live as release58 5827bfd63032aab4, schema 148). E397 put 513 old customers on the new site with 13 wallets (1,069 EGP); E396 was the plan. Start with docs/HANDOFF_2026-11-09.md;
+family imports remain consumed. E421 is the latest release: DASH-R7D (order History, orders export, customer delete check, Returns and claims on the kit), live as release81 5f5dd7fd92b64836 (one migration, schema 161). Before it, E420 (product bundles, release80 90babf158301b480, schema 160). Before it, E419 (PDC booking recovery and the delivered SMS/email, release79 04d423144d6d8659, schema 159). Before it, E418 (Edit orders -> Delivered, release78 ff1f2476ba6ad41b, schema 157). Before it, E417 (the one-page product editor, release77 655cb98159cf8328). Before it, E416 (the Google button's dark-mode fix, release76 c2a271c8f5c008f0). Before it, E415 (Google's own sign-in button on the login page, GOOGLE-BUTTON-01; on since 19 Nov 14:40 UTC, Google now names elcomputer.net; release75 30500193bb702bdb). Before it, E414 (order cancel, release74 03177fdbf9e6de8a, schema 156). Next: DASH-R7E (customers). The wallet switch must now point at release81 and check schema 161. Before it, E413 (email templates, Supabase email hook, Google sign-in switch; release73 eb04b8939f536ec8, schema 155), E412 (bill logo, release72 110af678bd4a95e2), E411 (Settings pages redesign, release71 fe19492976b6d80f), E410 (Daftra stock refresh keeps an unknown cost empty; release70 7577f4da61249bbe, schema 154), E409 (Daftra jobs that need a person, shared Daftra products; release69 c01bc876e6ddfddd, schema 153), E408 (Payments rebuilt around open cases and the alerts bell, release68 b2e67e3585bb44ce, schema 153), E407 (store name in the menu, release67 5d9cd84582b451a7), E406 (menu, Settings menu, Quick Setup; release66 9f7526e3145e50a1), E405 (Meta Purchase for cash orders when placed, Sales report breakdown; release65 20b74d959d8fe18b, schema 152), E404 (customer account changes need users.manage, release64 323a3854a7d59f91, app only), E403 (Edit orders courier panel and the "no booking at PDC" release as release63 5ac5d29991c7e7a4, schema 150; TESTproduct2026 deleted; the 23 Oct test order completed), E402 (item tracking and the Hot offers look as release62 d556a53daca1bfac, schema 149), E401 (Meta tracking as release61 dda84e69ed01604a), E400 (Import / Export as release60 647ed8a54ca140c4), E399 (Paymob mobile wallets live as release59 9c2eff838f163fc9, schema 148; wallets closed again after Paymob refused the in_store UIG 5904481; waiting for an online UIG integration) and E398 (wallet with card and Apple Pay, coverage setting, old-password fix, full-delivery governorates, Daftra button route, green Hot offers live as release58 5827bfd63032aab4, schema 148). E397 put 513 old customers on the new site with 13 wallets (1,069 EGP); E396 was the plan. Start with docs/HANDOFF_2026-11-09.md;
 the earlier general Claude guide now points to it. Existing text/work is preserved.
 Next: Claude selects the requested missing content and performs a bounded offline
 projection before proposing any new, separately approved production delta.
 
-# DASH-R7D — ORDERS FOLLOW-UPS, PLANNED (not built) — 21 November 2026
+# E421 — DASH-R7D ORDERS FOLLOW-UPS, LIVE as release81 5f5dd7fd92b64836 (one migration, schema 161) — 21 November 2026
 
-Owner: "Plan DASH-R7D". Plan: `docs/DASHBOARD_REDESIGN_PLAN_2026-11-15.md` section 8. Scope: Returns and claims on the
-kit (staff side only), order timeline (DASH-TIMELINE-01) with a status record from the release on (migration, schema
-161, no backfill), orders CSV export (DASH-EXPORT-01) behind a new `dashboard.orders.export` permission, customer delete
-refusal with Disable (DASH-CUST-DEL-01) and plain errors in the customer and Team routes. Owner choices 21 Nov: record
-from now; new Export permission; refuse and offer Disable; defer DASH-DIRECT-SERIAL-01 (0 tracked units live).
-**Next:** build on `dash-r7d-orders` from `35fd2f7` on the owner's go-ahead; screenshots before any release.
+Owner: "Plan DASH-R7D", then "BUILD, once ready deploy." Owner choices 21 Nov: record status changes from the release
+on; a new "Export orders" permission; refuse deleting a customer with history and offer Disable; defer
+DASH-DIRECT-SERIAL-01 (0 tracked units live).
+
+**Change.** Commit `017ffd4` (branch `dash-r7d-orders` from `35fd2f7`). Not pushed.
+- Migration `20261124100000_order_history` (161): `public.order_status_events` written by a trigger on every status
+  change (source customer / payment / courier / system; a failure never blocks the order), `private.order_history_start`,
+  service-only `public.order_timeline` (Orders permission; merges placed, status record, staff log, payments, packing,
+  courier, SMS/email states, order messages, Daftra jobs, wallet, returns, claims; never message text or recipients)
+  and `public.customer_delete_blockers`. No backfill; no existing row or function changed.
+- Order panel: History with filter chips and older pages; staff names from the activity log.
+- Orders: Export panel (orders or items, current search/dates/queue, up to 5,000, BOM and formula guard) behind the new
+  `dashboard.orders.export` permission; each export is logged without customer data.
+- Customers: delete refused with history (409 `customer:history`), Disable offered; customer and Team routes return
+  short EN/AR messages instead of database text (15 places).
+- Returns, claims list, claim page, return shipping, claim messages and message settings on the kit (staff side only;
+  customer account pages unchanged). A long Daftra note no longer overflows phone width.
+- Contract: `docs/order-history.md` in the app repository.
+
+**Evidence.** Local: `order-history-native` 4/4, `order-history-routes-native` 3/3, `dashboard-r7d` 3/3,
+`dashboard-r7d-browser` 32/32 (EN/AR, light/dark, 390/1440), `dashboard-returns-browser` 10/10; a 40-file regression set
+fails only the live commit's known baseline cases. Release: typecheck and build pass; `COMPILED_RETAINED_ARTIFACT_PASS`
+(16367 assets, 19 API checks); preflight 20:47; `E421_SCHEMA161_COMMITTED` 20:49:24; `E421_INSTALLED` 20:49:38 (one
+restart, pause 5.0 s, no provider calls); verify `E421_AWAITING_NATURAL_MON` 20:49:52 (`MIGRATED_SCHEMA161`),
+`E421_INSTALLED_NATURAL_MON_PASS` 21:01:09. Live read-only check 21:00: schema 161; status record empty, started
+20:49:19; the newest order's timeline returns 16 rows from 9 sources with no emails or phone numbers; export answers 401
+without sign-in.
+
+**Rollback.** Point `current` at release80 `90babf158301b480` and restart; the database can stay at 161. **Next:** give
+"Export orders" to staff who need it (Team); DASH-R7E (customers). Next migration release copies `make-release81.py`;
+next app-only lifts `make-release77.py` to 161 (predecessor `5f5dd7fd92b64836`, base `017ffd4`, previous artifact
+`release81/artifact`).
 
 # E420 — PRODUCT BUNDLES (PRODUCT-SETS-01), LIVE as release80 90babf158301b480 (one migration, schema 160) — 21 November 2026
 
