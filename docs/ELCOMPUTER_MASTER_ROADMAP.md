@@ -9,10 +9,48 @@ website/database/provider access, import, deployment or push occurred.
 
 Earlier current-v3 exports have different plaintext digests and cannot replace
 the approved primary by filename/count alone. Catalog, core history and selected
-family imports remain consumed. E419 is the latest release: PDC booking recovery and the delivered SMS/email, live as release79 04d423144d6d8659 (two migrations, schema 159). Before it, E418 (Edit orders -> Delivered, release78 ff1f2476ba6ad41b, schema 157). Before it, E417 (the one-page product editor, release77 655cb98159cf8328). Before it, E416 (the Google button's dark-mode fix, release76 c2a271c8f5c008f0). Before it, E415 (Google's own sign-in button on the login page, GOOGLE-BUTTON-01; on since 19 Nov 14:40 UTC, Google now names elcomputer.net; release75 30500193bb702bdb). Before it, E414 (order cancel, release74 03177fdbf9e6de8a, schema 156). Next: DASH-R7D (orders follow-ups). The wallet switch must now point at release79 and check schema 159. Before it, E413 (email templates, Supabase email hook, Google sign-in switch; release73 eb04b8939f536ec8, schema 155), E412 (bill logo, release72 110af678bd4a95e2), E411 (Settings pages redesign, release71 fe19492976b6d80f), E410 (Daftra stock refresh keeps an unknown cost empty; release70 7577f4da61249bbe, schema 154), E409 (Daftra jobs that need a person, shared Daftra products; release69 c01bc876e6ddfddd, schema 153), E408 (Payments rebuilt around open cases and the alerts bell, release68 b2e67e3585bb44ce, schema 153), E407 (store name in the menu, release67 5d9cd84582b451a7), E406 (menu, Settings menu, Quick Setup; release66 9f7526e3145e50a1), E405 (Meta Purchase for cash orders when placed, Sales report breakdown; release65 20b74d959d8fe18b, schema 152), E404 (customer account changes need users.manage, release64 323a3854a7d59f91, app only), E403 (Edit orders courier panel and the "no booking at PDC" release as release63 5ac5d29991c7e7a4, schema 150; TESTproduct2026 deleted; the 23 Oct test order completed), E402 (item tracking and the Hot offers look as release62 d556a53daca1bfac, schema 149), E401 (Meta tracking as release61 dda84e69ed01604a), E400 (Import / Export as release60 647ed8a54ca140c4), E399 (Paymob mobile wallets live as release59 9c2eff838f163fc9, schema 148; wallets closed again after Paymob refused the in_store UIG 5904481; waiting for an online UIG integration) and E398 (wallet with card and Apple Pay, coverage setting, old-password fix, full-delivery governorates, Daftra button route, green Hot offers live as release58 5827bfd63032aab4, schema 148). E397 put 513 old customers on the new site with 13 wallets (1,069 EGP); E396 was the plan. Start with docs/HANDOFF_2026-11-09.md;
+family imports remain consumed. E420 is the latest release: product bundles (PRODUCT-SETS-01), live as release80 90babf158301b480 (one migration, schema 160). Before it, E419 (PDC booking recovery and the delivered SMS/email, release79 04d423144d6d8659, schema 159). Before it, E418 (Edit orders -> Delivered, release78 ff1f2476ba6ad41b, schema 157). Before it, E417 (the one-page product editor, release77 655cb98159cf8328). Before it, E416 (the Google button's dark-mode fix, release76 c2a271c8f5c008f0). Before it, E415 (Google's own sign-in button on the login page, GOOGLE-BUTTON-01; on since 19 Nov 14:40 UTC, Google now names elcomputer.net; release75 30500193bb702bdb). Before it, E414 (order cancel, release74 03177fdbf9e6de8a, schema 156). Next: DASH-R7D (orders follow-ups). The wallet switch must now point at release80 and check schema 160. Before it, E413 (email templates, Supabase email hook, Google sign-in switch; release73 eb04b8939f536ec8, schema 155), E412 (bill logo, release72 110af678bd4a95e2), E411 (Settings pages redesign, release71 fe19492976b6d80f), E410 (Daftra stock refresh keeps an unknown cost empty; release70 7577f4da61249bbe, schema 154), E409 (Daftra jobs that need a person, shared Daftra products; release69 c01bc876e6ddfddd, schema 153), E408 (Payments rebuilt around open cases and the alerts bell, release68 b2e67e3585bb44ce, schema 153), E407 (store name in the menu, release67 5d9cd84582b451a7), E406 (menu, Settings menu, Quick Setup; release66 9f7526e3145e50a1), E405 (Meta Purchase for cash orders when placed, Sales report breakdown; release65 20b74d959d8fe18b, schema 152), E404 (customer account changes need users.manage, release64 323a3854a7d59f91, app only), E403 (Edit orders courier panel and the "no booking at PDC" release as release63 5ac5d29991c7e7a4, schema 150; TESTproduct2026 deleted; the 23 Oct test order completed), E402 (item tracking and the Hot offers look as release62 d556a53daca1bfac, schema 149), E401 (Meta tracking as release61 dda84e69ed01604a), E400 (Import / Export as release60 647ed8a54ca140c4), E399 (Paymob mobile wallets live as release59 9c2eff838f163fc9, schema 148; wallets closed again after Paymob refused the in_store UIG 5904481; waiting for an online UIG integration) and E398 (wallet with card and Apple Pay, coverage setting, old-password fix, full-delivery governorates, Daftra button route, green Hot offers live as release58 5827bfd63032aab4, schema 148). E397 put 513 old customers on the new site with 13 wallets (1,069 EGP); E396 was the plan. Start with docs/HANDOFF_2026-11-09.md;
 the earlier general Claude guide now points to it. Existing text/work is preserved.
 Next: Claude selects the requested missing content and performs a bounded offline
 projection before proposing any new, separately approved production delta.
+
+# E420 — PRODUCT BUNDLES (PRODUCT-SETS-01), LIVE as release80 90babf158301b480 (one migration, schema 160) — 21 November 2026
+
+Owner: "build something like combo items ... suggested automatically from the system or by admin" (example: a store row
+of "mouse + keyboard" sets with option pickers and "Add All To Cart"). Owner choices: both pricing options per bundle
+(own prices, or an extra set discount); suggestions in the Dashboard **and** automatic bundles on product pages; where
+each bundle shows is set in the Dashboard (homepage row, product page, cart); "Build with migration". Release words:
+"Commit and build" (answer to "Ship bundles as release80, with migration 160?"). Read-only facts used: 12 live orders,
+none with two different products, so suggestions start from same brand + another category (orders bought together rank
+first once they exist); 246 published products in 8 categories.
+
+**Change.** Commit `35fd2f7` (branch `product-sets` from `b5254d5`). Not pushed.
+- Migration `20261123100000_product_sets` (160): `product_sets`, `product_set_items` (2-4 products),
+  `product_set_settings` (automatic bundles on, combine with coupons off), `product_set_dismissals`,
+  `customer_orders.set_discount_amount` (fixed after insert); staff functions behind Products view/edit; public
+  `storefront_product_sets`; checkout layer `private.checkout_review_sets` between the coupon steps and the wallet
+  (patches `checkout_review_wallet`, `commerce_create_normal_customer_order`, `finalize_payment_checkout_before_preorders`
+  by exact-text guard). The discount adds to the order discount, so courier cash, the Paymob amount and the Daftra
+  invoice match the total. A coupon replaces it unless "Combine with coupons" is on. Never for preorders.
+- Dashboard: Products > Bundles (list, editor with product search, price option cards, places, Draft/Published;
+  Suggested; Settings). The order panel shows "Bundle discount" on its own line.
+- Store: homepage row, "Buy together" on all three product page styles, "Complete the bundle" and a discount estimate
+  in the cart, "Bundle discount" in both checkouts. Contract: `docs/product-sets.md` in the app repository.
+
+**Evidence.** Local: `product-sets-native` 6/6 (permissions, store read, suggestions, greedy discount, a paid card order
+and a cash order carrying `set_discount_amount`, coupon rule), `product-sets` 4/4, `product-sets-browser` 16/16 (EN/AR,
+light/dark, 390/1440); a 40-file regression set fails exactly the live commit's 74 known baseline cases. Release:
+typecheck and build pass; `COMPILED_RETAINED_ARTIFACT_PASS` (16224 assets, 19 API checks); preflight passed 18:59;
+`E420_SCHEMA160_COMMITTED` 19:02:24; `E420_INSTALLED` 19:02:41 (one restart, pause 5.9 s, no provider calls); verify
+`E420_AWAITING_NATURAL_MON` 19:02:58 (`MIGRATED_SCHEMA160`), `E420_INSTALLED_NATURAL_MON_PASS` 19:14:34. Live read-only
+check 19:10: schema 160, 0 bundles, settings at defaults, 0 orders with a bundle discount, `/api/storefront/sets` answers;
+179 sellable products have an automatic partner.
+
+**Not covered.** System reset does not list the bundle tables yet (items go with their products): RESET-COVERAGE-01.
+**Rollback.** Point `current` at release79 `04d423144d6d8659` and restart; the database can stay at 160 (unpublish
+bundles first, because the checkout discount lives in SQL). **Next:** the owner creates bundles in Products > Bundles;
+the next migration release copies `release-tools/make-release80.py`; the next app-only release lifts
+`make-release77.py` to schema 160 (predecessor `90babf158301b480`, base `35fd2f7`, previous artifact `release80/artifact`).
 
 # E419 — PDC BOOKING RECOVERY (PDC-RECOVER-01) AND DELIVERED SMS/EMAIL (ORDER-DELIVERED-MSG-01), LIVE as release79 04d423144d6d8659 (two migrations, schema 159) — 21 November 2026
 

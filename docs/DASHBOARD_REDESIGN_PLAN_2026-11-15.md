@@ -4,7 +4,7 @@ The owner asked for a complete redesign of the Dashboard: look, UX, logic and mi
 This plan checks what the first plan ([DASHBOARD_REFRESH_PLAN_2026-11-09.md](DASHBOARD_REFRESH_PLAN_2026-11-09.md))
 delivered, lists what is left, and proposes the next releases. Each release needs the owner's OK.
 
-Live now: release77 `655cb98159cf8328`, commit `4e21295`, schema 156 (E417 one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
+Live now: release80 `90babf158301b480`, commit `35fd2f7`, schema 160 (E420 Products > Bundles, PRODUCT-SETS-01; E417 was the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
 "Check with Paymob" waits for a legacy Paymob API key on the server.
 
 ## 1. What is done (live)
@@ -24,6 +24,7 @@ Live now: release77 `655cb98159cf8328`, commit `4e21295`, schema 156 (E417 one-p
 | Payments rebuilt around open cases, alerts bell (DASH-R7A) | E408 |
 | Settings pages on the kit, one save bar per page, logo checkerboard (DASH-R7B, DASH-LOGO-01) | E411 |
 | Product editor and Add product on one page, Scan item unit on the kit (DASH-R7C) | E417 |
+| Products > Bundles: bundles, suggestions, automatic bundles, bundle discount (PRODUCT-SETS-01) | E420 |
 
 ## 2. What is not done
 
@@ -54,7 +55,7 @@ Live now: release77 `655cb98159cf8328`, commit `4e21295`, schema 156 (E417 one-p
 
 | ID | Feature |
 |---|---|
-| DASH-ALERTS-01 | One alerts center in the top bar: payments, courier problems, Daftra sync failures, new tickets |
+| DASH-ALERTS-01 | Done: payments, order problems, Daftra jobs and tickets (E408), courier bookings (E419) |
 | DASH-SEARCH-01 | Global search in the top bar: orders, customers, products |
 | DASH-CUSTOMER-01 | One customer page: orders, wallet, tickets, chats, notes |
 | DASH-TIMELINE-01 | Order timeline: status changes, SMS and emails sent, courier events, staff actions |

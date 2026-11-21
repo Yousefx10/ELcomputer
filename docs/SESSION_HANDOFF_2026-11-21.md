@@ -1,6 +1,6 @@
 # Session handoff — 21 November 2026
 
-Read this first in a new conversation. It covers the session of 15–21 November 2026 (E411 to E419) and
+Read this first in a new conversation. It covers the session of 15–21 November 2026 (E411 to E420) and
 everything still open. Older history stays in [the main handoff](HANDOFF_2026-11-09.md), the
 [master roadmap](ELCOMPUTER_MASTER_ROADMAP.md), `PROJECT_STATE.md` and `CODEX_HANDOFF.md`.
 
@@ -11,10 +11,10 @@ This repository is **public**. Server access, keys and other private details are
 
 | Item | Value |
 |---|---|
-| App release | `04d423144d6d8659` (release79, E419), installed 21 Nov 15:29 UTC |
-| Source | `b5254d5` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
-| Database schema | 159, latest migration `20261122110000_order_delivered_messages` (E419) |
-| Rollback | point `current` at release78 `ff1f2476ba6ad41b` and restart (database can stay at 159; turn off the delivered SMS/email) |
+| App release | `90babf158301b480` (release80, E420), installed 21 Nov 19:02 UTC |
+| Source | `35fd2f7` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
+| Database schema | 160, latest migration `20261123100000_product_sets` (E420) |
+| Rollback | point `current` at release79 `04d423144d6d8659` and restart (database can stay at 160; unpublish bundles first) |
 | Docs branch | `claude/handoffs-20261108` in this checkout (local, not pushed) |
 | Server drop-ins added this session | `zz-shutdown.conf` (`NITRO_SHUTDOWN_TIMEOUT=5000`), `zz-google-signin.conf` (Google client ID) |
 | Monitor | WARNING with the usual payment-verification exceptions; no critical alerts |
@@ -34,6 +34,7 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 | E416 | release76 `c2a271c8f5c008f0` | Google button dark-mode fix (no white band behind Google's frame) |
 | E417 | release77 `655cb98159cf8328` | DASH-R7C: one-page product editor, Add product on the same layout, Scan item unit on the kit |
 | E419 | release79 `04d423144d6d8659` (schema 159) | PDC booking recovery (automatic check every 5 min, rebook once); delivered SMS and email (on) |
+| E420 | release80 `90babf158301b480` (schema 160) | Product bundles: Products > Bundles, suggestions, automatic bundles, own prices or a bundle discount |
 | E418 | release78 `ff1f2476ba6ad41b` (schema 157) | Edit orders -> Delivered: close an order another courier delivered; Daftra records COD cash once; PDC untouched |
 
 ### Order cancel (E414), as the owner decided
@@ -84,31 +85,32 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 1. **DASH-R7C Product editor** — done as E417 (release77). The owner checks the live editor (Edit, Add, Scan item).
 2. Next: DASH-R7D (orders follow-ups), then R7E (customers), R7F (search and polish), per the plan.
 3. PDC-UNCERTAIN-01 follow-up: keep PDC's reply class when a booking ends uncertain.
-4. RESET-COVERAGE-01: system reset must cover the newer tables and functions (`private.auth_email_hook` too).
+4. RESET-COVERAGE-01: system reset must cover the newer tables and functions (`private.auth_email_hook`, the bundle tables too).
 5. DAFTRA-PDF-01: Daftra's own invoice PDF cannot be fetched by API.
 6. Stale tests that fail the same way on the live commit: `paymob-security` 3, `public-signup-readiness` 10
    (its harness lacks `createPasswordRecovery`), `ui-localization` 1. Known baseline failures:
    `dashboard-access` 1, `dashboard-reads` 1, `daftra-erp-database` 2, `quick-setup-progress` 1,
    `system-reset-compatibility` 8, `system-reset-database` 12; `private-packing-videos` needs ffmpeg.
 7. Unknown until the first real card cancel: whether Daftra deletes an invoice that still has a payment.
-8. The wallet switch (`wallet-switch-e399`) must read `../release79` and expect schema 159 before its next use.
+8. The wallet switch (`wallet-switch-e399`) must read `../release80` and expect schema 160 before its next use.
 9. Delivered SMS/email: done in E419 (on). PDC booking recovery: done in E419 (PDC-UNCERTAIN-01 follow-up).
+10. Bundles: done in E420. The owner creates the first bundles; Paymob email drafted (wallets, valU, Pixel card and Apple Pay).
 
 ## 5. How releases work
 
-App code: `../product-modern-20261107/source`. Work in a worktree branch (for example `work-pdc-recovery`, now on
-branch `pdc-recovery` at `b5254d5`); start new work from `product-modern`.
+App code: `../product-modern-20261107/source`. Work in a worktree branch (for example `work-product-sets`, now on
+branch `product-sets` at `35fd2f7`); start new work from `product-modern`.
 
-**App-only release** (copy `release-tools/make-release77.py` and `build-release77.sh` as release80: predecessor
-`04d423144d6d8659`, base `b5254d5`, previous artifact `release79/artifact`; lift every 156 to 159):
+**App-only release** (copy `release-tools/make-release77.py` and `build-release77.sh` as release81: predecessor
+`90babf158301b480`, base `35fd2f7`, previous artifact `release80/artifact`; lift every 156 to 160):
 
-1. `release-tools/build-release80.sh <full commit>` (generate scripts, typecheck, build, package).
-2. In `release80/`: `node qualify.mjs run first` → `COMPILED_RETAINED_ARTIFACT_PASS`.
+1. `release-tools/build-release81.sh <full commit>` (generate scripts, typecheck, build, package).
+2. In `release81/`: `node qualify.mjs run first` → `COMPILED_RETAINED_ARTIFACT_PASS`.
 3. `node operator.mjs prepare`, `check`, `approve '<owner words>'`, `apply`, `verify` (twice: the second
    after the next natural monitor run, every 5 minutes).
 4. Fast-forward `product-modern`, then update the roadmap, both handoffs, the continuation brief and the plan.
 
-**Migration release**: the `make-release79.py` pattern (from release78's scripts; several migrations allowed). List each patched
+**Migration release**: the `make-release80.py` pattern (from release78's scripts; several migrations allowed). List each patched
 function in CHANGED; the operator hashes every other function.
 
 Rules:
