@@ -171,3 +171,47 @@ and `utils/productEditorSections.js`; Selling is its own section; Add has no Vis
 `dashboard-product-editor-browser` 25/25 (rewritten), `dashboard-items-browser` 22/22 (scanned unit added), source
 tests with only the known `ui-localization` failure. The old Codex-era `scripts/*-browser.mjs` harnesses (not in the
 suite) still expect the DASH-R5 markup in places. Next: DASH-R7D.
+
+## 7. Screen ledger (21 November, after E420)
+
+Check this before changing a screen. Source: the code on `35fd2f7` and git history. Every commit from 7 Nov 2026 on
+carries Claude's co-author line; earlier commits are older work. "Kit" means the compact DASH-R4/R7 classes
+(`kit-panel`, option cards, switches, save rows). Redo nothing in A or B; B gets only small, named enhancements.
+
+**A. Current design (Claude, kit) — leave as is**
+
+| Area | Screens | Release |
+|---|---|---|
+| Products | Product editor and Add product (one page), Bundles, Scan item, Serialized items | E417, E420, DASH-R6 |
+| Settings | Store details, Payment methods, Order flow, Bill design, After-sales policies, Shipping and delivery, Live Chat settings, Team, ERP connection, Activity log, Reset system, Quick Setup | DASH-R7B (E411), E406 |
+| Store content | Header and footer links, hero banners, offer cards, Hot offers, top bar, SEO, tracking, homepage reviews, product and checkout page styles | DASH-R6 |
+| Marketing | Meta tracking, Coupons | DASH-R6 |
+| Orders | Payments (open cases), alerts bell | E408, E419 |
+| Email | Email > Templates | E413 |
+| Menu | Side menu, Settings menu, store name | E406, E407 |
+
+**B. Redesigned by Claude before the kit (DASH-R5/R6, 8–15 Nov) — works; enhance only if asked**
+
+Home; Orders list and the order panel (extended through E420); Confirm Orders (rebuilt 8 Nov); Products list;
+Categories, Brands and Reviews; Live chat; Support tickets; CRM contacts; Reports and Customer feedback; Email and SMS
+pages; Documents; Pages and Help; Customers and Team lists; Employees; ERP / Daftra pages; Treasury, Procurement,
+Sales, Warehouses; Media library; Import / Export. These still use the older page header (`DashboardPageIntro`) and
+Tailwind grey/slate colours, so they look a little apart from group A. A header and colour pass is an enhancement.
+
+**C. Not redesigned yet — the remaining UI work**
+
+| Screen | Files | State |
+|---|---|---|
+| Returns and claims | `commerce/ReturnsTab.vue` (list only in R6); `after-sales/Center`, `Detail`, `ClaimForm`, `Communications`, `CommunicationSettings`, `ReverseLogistics`, `Timeline`, `EvidencePicker` | Detail, form and timeline never touched by Claude |
+| CRM Calls and tickets | `crm/ActivitiesTab.vue` (tiles only in R6), `ActivityDialog`, `ContactPicker`, `Pagination` | Dialog, picker and paging never touched |
+| Dashboard login | `pages/dashboard/login.vue` | Never touched |
+| Small pieces | `PageIntro`, `products/ListFilter`, `FileDetailsPanel`, `FileViewToggle`, `ShipmentTracking`, `ShippingLabelPreview`, `OrderCodCash`, `catalog/BrandPageEditor` | Never touched |
+
+**Logic still open (checked in code 21 Nov):** DASH-CUST-DEL-01 (customer delete still returns database text);
+DASH-ERRORS-01 (24 places in 9 route files return raw database messages, most in `customer-users`); DASH-DIRECT-SERIAL-01;
+DASH-DARK-01; RESET-COVERAGE-01 (now also the bundle tables); DAFTRA-PDF-01; "Check with Paymob" waits for a legacy
+Paymob API key on the server.
+
+**Features still missing (checked in code 21 Nov):** global search, one customer page, order timeline, abandoned carts
+list, orders CSV export, preorder balance reminders, products grid view, Documents storage use, images in Pages and
+Help, one support inbox. DASH-ALERTS-01 is done.
