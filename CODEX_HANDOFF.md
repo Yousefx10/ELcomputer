@@ -9,10 +9,45 @@ website/database/provider access, import, deployment or push occurred.
 
 Earlier current-v3 exports have different plaintext digests and cannot replace
 the approved primary by filename/count alone. Catalog, core history and selected
-family imports remain consumed. E417 is the latest release: the one-page product editor (DASH-R7C), live as release77 655cb98159cf8328 (app only, schema 156). Before it, E416 (the Google button's dark-mode fix, release76 c2a271c8f5c008f0). Before it, E415 (Google's own sign-in button on the login page, GOOGLE-BUTTON-01; on since 19 Nov 14:40 UTC, Google now names elcomputer.net; release75 30500193bb702bdb). Before it, E414 (order cancel, release74 03177fdbf9e6de8a, schema 156). Next: DASH-R7D (orders follow-ups). The wallet switch must now point at release77 and check schema 156. Before it, E413 (email templates, Supabase email hook, Google sign-in switch; release73 eb04b8939f536ec8, schema 155), E412 (bill logo, release72 110af678bd4a95e2), E411 (Settings pages redesign, release71 fe19492976b6d80f), E410 (Daftra stock refresh keeps an unknown cost empty; release70 7577f4da61249bbe, schema 154), E409 (Daftra jobs that need a person, shared Daftra products; release69 c01bc876e6ddfddd, schema 153), E408 (Payments rebuilt around open cases and the alerts bell, release68 b2e67e3585bb44ce, schema 153), E407 (store name in the menu, release67 5d9cd84582b451a7), E406 (menu, Settings menu, Quick Setup; release66 9f7526e3145e50a1), E405 (Meta Purchase for cash orders when placed, Sales report breakdown; release65 20b74d959d8fe18b, schema 152), E404 (customer account changes need users.manage, release64 323a3854a7d59f91, app only), E403 (Edit orders courier panel and the "no booking at PDC" release as release63 5ac5d29991c7e7a4, schema 150; TESTproduct2026 deleted; the 23 Oct test order completed), E402 (item tracking and the Hot offers look as release62 d556a53daca1bfac, schema 149), E401 (Meta tracking as release61 dda84e69ed01604a), E400 (Import / Export as release60 647ed8a54ca140c4), E399 (Paymob mobile wallets live as release59 9c2eff838f163fc9, schema 148; wallets closed again after Paymob refused the in_store UIG 5904481; waiting for an online UIG integration) and E398 (wallet with card and Apple Pay, coverage setting, old-password fix, full-delivery governorates, Daftra button route, green Hot offers live as release58 5827bfd63032aab4, schema 148). E397 put 513 old customers on the new site with 13 wallets (1,069 EGP); E396 was the plan. Start with docs/HANDOFF_2026-11-09.md;
+family imports remain consumed. E418 is the latest release: Edit orders -> Delivered (ORDER-DELIVER-01), live as release78 ff1f2476ba6ad41b (one migration, schema 157). Before it, E417 (the one-page product editor, release77 655cb98159cf8328). Before it, E416 (the Google button's dark-mode fix, release76 c2a271c8f5c008f0). Before it, E415 (Google's own sign-in button on the login page, GOOGLE-BUTTON-01; on since 19 Nov 14:40 UTC, Google now names elcomputer.net; release75 30500193bb702bdb). Before it, E414 (order cancel, release74 03177fdbf9e6de8a, schema 156). Next: DASH-R7D (orders follow-ups). The wallet switch must now point at release78 and check schema 157. Before it, E413 (email templates, Supabase email hook, Google sign-in switch; release73 eb04b8939f536ec8, schema 155), E412 (bill logo, release72 110af678bd4a95e2), E411 (Settings pages redesign, release71 fe19492976b6d80f), E410 (Daftra stock refresh keeps an unknown cost empty; release70 7577f4da61249bbe, schema 154), E409 (Daftra jobs that need a person, shared Daftra products; release69 c01bc876e6ddfddd, schema 153), E408 (Payments rebuilt around open cases and the alerts bell, release68 b2e67e3585bb44ce, schema 153), E407 (store name in the menu, release67 5d9cd84582b451a7), E406 (menu, Settings menu, Quick Setup; release66 9f7526e3145e50a1), E405 (Meta Purchase for cash orders when placed, Sales report breakdown; release65 20b74d959d8fe18b, schema 152), E404 (customer account changes need users.manage, release64 323a3854a7d59f91, app only), E403 (Edit orders courier panel and the "no booking at PDC" release as release63 5ac5d29991c7e7a4, schema 150; TESTproduct2026 deleted; the 23 Oct test order completed), E402 (item tracking and the Hot offers look as release62 d556a53daca1bfac, schema 149), E401 (Meta tracking as release61 dda84e69ed01604a), E400 (Import / Export as release60 647ed8a54ca140c4), E399 (Paymob mobile wallets live as release59 9c2eff838f163fc9, schema 148; wallets closed again after Paymob refused the in_store UIG 5904481; waiting for an online UIG integration) and E398 (wallet with card and Apple Pay, coverage setting, old-password fix, full-delivery governorates, Daftra button route, green Hot offers live as release58 5827bfd63032aab4, schema 148). E397 put 513 old customers on the new site with 13 wallets (1,069 EGP); E396 was the plan. Start with docs/HANDOFF_2026-11-09.md;
 the earlier general Claude guide now points to it. Existing text/work is preserved.
 Next: Claude selects the requested missing content and performs a bounded offline
 projection before proposing any new, separately approved production delta.
+
+# E418 — EDIT ORDERS -> DELIVERED (ORDER-DELIVER-01), LIVE as release78 ff1f2476ba6ad41b (one migration, schema 157) — 21 November 2026
+
+Owner: "can you please allow me to 'CONFIRM ORDERS' as delivered or done, even if pdc was not delivered? ... sometimes i
+might send the shipment as emergency with third party shipping company, and i might cancel the awb for pdc". Choices:
+Daftra records the cash automatically ("Record it automatically"); any open paid or cash order can be marked Delivered.
+Release words: "Commit and build" (answer to "Ship Delivered as release78, with migration 157?").
+
+**Change.** Commit `eefcf7c` (branch `order-deliver` from `4e21295`). Not pushed.
+- Migration `20261121100000_order_direct_deliver` (schema 157): `public.order_direct_status` gains `deliver`: processing,
+  on hold, confirmed, being shipped or out for delivery -> Completed (the status PDC's "Delivered" sets), audited in
+  `private.order_direct_changes` (its action check now allows `deliver`). Unpaid or part-paid card orders are refused.
+  A cash order owned by Daftra queues the same Daftra job and dedupe key as a PDC delivery. New server-only
+  `public.order_delivered_by_staff(uuid)`: true while the order is closed and staff marked it Delivered.
+- Daftra worker: with no PDC delivery, a closed order with that evidence pays its COD bill once (courier-cash method
+  and treasury, reference = order number). Open orders never call the check.
+- Edit orders: a Delivered button with a review (becomes Completed; the Daftra cash line; an open PDC AWB to cancel on
+  PDC's site). Nothing is sent to PDC; PDC tracking moves only open orders, so it cannot reopen a closed one.
+- No customer SMS or email is sent for a hand-marked delivery (offered as a follow-up).
+
+**Checks.** `order-direct-status-native` 10 pass (Delivered without courier, after Confirm with the AWB returned, PDC
+updates leave the order closed, Daftra job once with the PDC key, unpaid card refused, server-only grants);
+`daftra-cod-delivered` (staff evidence pays once; open orders never ask); `dashboard-order-panel-browser` 27 pass (EN/AR,
+light/dark, 390/1440). Related native and source set: the same 46 failures as the live commit, none new (the slow
+historical release-packet suites were not run). Typecheck and build pass.
+
+**Release (21 Nov, 13:33–13:51 UTC).** `make-release78.py` (release74's migration scripts; predecessor `655cb98159cf8328`, base
+`4e21295`, previous artifact `release77/artifact`; ADDED `order_delivered_by_staff`, CHANGED `order_direct_status`).
+Qualify `COMPILED_RETAINED_ARTIFACT_PASS` (15951 assets, 19 API checks); preflight passed 13:37; migration
+`E418_SCHEMA157_COMMITTED` 13:39:37; `E418_INSTALLED` 13:39:50 (one restart, pause 4.6 s, no provider calls); verify
+`E418_AWAITING_NATURAL_MON` 13:40:06 (`MIGRATED_SCHEMA157`; its asset sweep then took about ten minutes over a slow link),
+`E418_INSTALLED_NATURAL_MON_PASS` 13:50:58. Source `product-modern` fast-forwarded to `eefcf7c`.
+
+**Rollback.** Point `current` at release77 `655cb98159cf8328` and restart; the older app never sends Delivered and the
+database can stay at 157.
 
 # E417 — ONE-PAGE PRODUCT EDITOR (DASH-R7C), LIVE as release77 655cb98159cf8328 (app only, schema 156) — 21 November 2026
 
