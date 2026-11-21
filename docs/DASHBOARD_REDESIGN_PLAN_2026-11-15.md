@@ -215,3 +215,61 @@ Paymob API key on the server.
 **Features still missing (checked in code 21 Nov):** global search, one customer page, order timeline, abandoned carts
 list, orders CSV export, preorder balance reminders, products grid view, Documents storage use, images in Pages and
 Help, one support inbox. DASH-ALERTS-01 is done.
+
+## 8. DASH-R7D Orders follow-ups: plan (21 November)
+
+Branch `dash-r7d-orders` from `product-modern` `35fd2f7`, worktree `../work-dash-r7d`. One migration (schema 161, the
+status record). Owner choices 21 Nov: record status changes from the release on; a new "Export orders" permission;
+refuse deleting a customer with history and offer Disable; defer the serial scan (DASH-DIRECT-SERIAL-01: 0 tracked
+units live). Live facts (read-only 21 Nov): 0 claims, 0 returns, 0 tracked units, 29 orders; 3,179 activity log rows,
+staff status changes logged as `orders.status.update` / `orders.status.direct`.
+
+**1. Returns and claims on the kit (DASH-R7D-RC).**
+- Orders > Returns and claims, Dashboard side only. The claim components are shared with the customer account
+  (`staff` prop): the account pages keep their current look; staff mode gets kit classes.
+- Returns tab: kit list (order, item, quantity, reason, refund, state, date) with one search and state tabs; the
+  "Record return" form in a kit panel with option cards for reason and refund method. Same requests and payloads.
+- Claims list: status tabs with counts, one search, kit rows (reference, type, customer, item, status, age).
+- Claim page: header (reference, type, status pill, age); main column Purchase, Evidence, Return shipping,
+  Messages, History; side column Customer, Decision, Staff actions (actions as option cards, one text field, one
+  save), Policy at purchase. Revision conflicts reload as today.
+- Claims communication settings on the kit save row.
+
+**2. Order timeline (DASH-TIMELINE-01).**
+- Migration `public.order_status_events` (order, from, to, time, source: staff / customer / payment / courier /
+  system, staff id when known), written by a trigger on every status change from the release on. Service-only read;
+  no RLS policy for browsers. Nothing is backfilled.
+- `GET /api/admin-orders/:id/timeline` (Orders permission) merges what exists: placed, payment attempts and paid,
+  status events, staff log entries (`orders.*` with this order), packing start/finish and video, courier booking,
+  AWB, recovery and tracking states, SMS and emails (type and state only, never text or recipient), Daftra jobs,
+  wallet entries, bill re-sends, returns and claims. Each row: time, kind, short label, staff name when staff did it.
+- Order panel: a History section with filter chips (All, Status, Payments, Courier, Messages, Daftra, Staff),
+  newest first, 50 rows then "Show older". Older orders show what their records hold; a note says status history
+  starts on the release date.
+
+**3. Orders export (DASH-EXPORT-01).**
+- "Export" on Orders opens a small panel: Orders (one row each) or Items (one row per product line), using the
+  current search, dates and queue. Up to 5,000 orders; above that, narrow the dates.
+- Permission `dashboard.orders.export` (label "Export orders"), owner by role; added to Team permissions.
+- CSV in UTF-8 with BOM (Arabic opens in Excel), cells starting with = + - @ are prefixed so spreadsheets do not run
+  them. Columns: order number, date, status, payment method and state, customer name, phone, email, governorate,
+  city, items, subtotal, discount, bundle discount, wallet, delivery, fee, total, AWB. Items adds product, SKU,
+  option, quantity, unit price. No payment or Paymob references.
+- Each export writes `orders.export` to the activity log (filters and row count, no customer data).
+
+**4. Customer delete (DASH-CUST-DEL-01) and plain errors for customer and Team routes (part of DASH-ERRORS-01).**
+- Before deleting, the server counts orders, wallet entries, claims and tickets. With any history it refuses:
+  "This customer has orders. Disable the account instead." and the dialog offers Disable. Customers with no
+  history are deleted as today.
+- The 15 places in `customer-users` and `admin-users` routes that return database text return short messages
+  (EN/AR) and log the code only.
+
+**Kept.** Order, packing, courier, Daftra, payment and wallet logic untouched; RBAC/RLS unchanged except the new
+named permission; customer account claim pages unchanged; EN/AR, RTL, light/dark/system, 390 px.
+
+**Checks.** Native: status events (trigger, sources, no backfill, no browser read), timeline sources and permission,
+export (filters, cap, BOM, formula guard, permission, log), customer delete refusal. Browser: Returns, claims list and
+claim page in staff mode; order History; Export panel; delete refusal; EN/AR × light/dark × 390/1440. Regression set
+as for E420. Screenshots before asking to release. Release: `make-release80.py` pattern (one migration, 160 -> 161).
+
+**Deferred:** DASH-DIRECT-SERIAL-01 (serial scan in Edit orders) until item tracking is used.

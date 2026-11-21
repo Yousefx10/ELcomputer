@@ -14,6 +14,15 @@ the earlier general Claude guide now points to it. Existing text/work is preserv
 Next: Claude selects the requested missing content and performs a bounded offline
 projection before proposing any new, separately approved production delta.
 
+# DASH-R7D — ORDERS FOLLOW-UPS, PLANNED (not built) — 21 November 2026
+
+Owner: "Plan DASH-R7D". Plan: `docs/DASHBOARD_REDESIGN_PLAN_2026-11-15.md` section 8. Scope: Returns and claims on the
+kit (staff side only), order timeline (DASH-TIMELINE-01) with a status record from the release on (migration, schema
+161, no backfill), orders CSV export (DASH-EXPORT-01) behind a new `dashboard.orders.export` permission, customer delete
+refusal with Disable (DASH-CUST-DEL-01) and plain errors in the customer and Team routes. Owner choices 21 Nov: record
+from now; new Export permission; refuse and offer Disable; defer DASH-DIRECT-SERIAL-01 (0 tracked units live).
+**Next:** build on `dash-r7d-orders` from `35fd2f7` on the owner's go-ahead; screenshots before any release.
+
 # E420 — PRODUCT BUNDLES (PRODUCT-SETS-01), LIVE as release80 90babf158301b480 (one migration, schema 160) — 21 November 2026
 
 Owner: "build something like combo items ... suggested automatically from the system or by admin" (example: a store row
