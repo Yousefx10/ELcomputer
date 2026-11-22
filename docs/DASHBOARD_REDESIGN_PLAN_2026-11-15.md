@@ -315,3 +315,6 @@ tickets, 0 chats, 0 CRM cases, 0 claims. The ranking query runs in 3 ms on live 
 (10:09 UTC). Found live: the Caddy customer rule passes only `GET /api/customer-users` and `/api/customer-users/:id`, so
 the customer page reads, notes, carts and customer Disable/Delete answer 403 (Disable/Delete always did). Fix `e0c0e45`
 moves them to `/api/admin-customers/*`; ready as E423 (app only) for the owner's OK. Next: DASH-R7F.
+
+**E423, 22 November.** The fix is live as release83 `b43be739c852327a` (commit `e0c0e45`, app only); both verifies
+passed (14:49 UTC) and the new routes reach the app. Next: DASH-R7F.

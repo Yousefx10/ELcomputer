@@ -1,6 +1,6 @@
 # Session handoff — 21 November 2026
 
-Read this first in a new conversation. It covers the sessions of 15–22 November 2026 (E411 to E422) and
+Read this first in a new conversation. It covers the sessions of 15–22 November 2026 (E411 to E423) and
 everything still open. Older history stays in [the main handoff](HANDOFF_2026-11-09.md), the
 [master roadmap](ELCOMPUTER_MASTER_ROADMAP.md), `PROJECT_STATE.md` and `CODEX_HANDOFF.md`.
 
@@ -11,10 +11,10 @@ This repository is **public**. Server access, keys and other private details are
 
 | Item | Value |
 |---|---|
-| App release | `6b9360355b9e4ad6` (release82, E422), installed 22 Nov 09:58 UTC |
-| Source | `98a6b87` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
+| App release | `b43be739c852327a` (release83, E423), installed 22 Nov 14:38 UTC |
+| Source | `e0c0e45` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
 | Database schema | 162, latest migration `20261125100000_customers_r7e` (E422) |
-| Rollback | point `current` at release81 `5f5dd7fd92b64836` and restart (database can stay at 162) |
+| Rollback | point `current` at release82 `6b9360355b9e4ad6` and restart (database stays at 162) |
 | Docs branch | `claude/handoffs-20261108` in this checkout (local, not pushed) |
 | Server drop-ins added this session | `zz-shutdown.conf` (`NITRO_SHUTDOWN_TIMEOUT=5000`), `zz-google-signin.conf` (Google client ID) |
 | Monitor | WARNING with the usual payment-verification exceptions; no critical alerts |
@@ -36,7 +36,8 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 | E419 | release79 `04d423144d6d8659` (schema 159) | PDC booking recovery (automatic check every 5 min, rebook once); delivered SMS and email (on) |
 | E420 | release80 `90babf158301b480` (schema 160) | Product bundles: Products > Bundles, suggestions, automatic bundles, own prices or a bundle discount |
 | E421 | release81 `5f5dd7fd92b64836` (schema 161) | DASH-R7D: order History, orders export, customer delete check, Returns and claims on the kit |
-| E422 | release82 `6b9360355b9e4ad6` (schema 162) | DASH-R7E: Customers rankings, customer page, notes, abandoned carts, Inbox (customer page, notes, carts and Disable/Delete wait for E423) |
+| E422 | release82 `6b9360355b9e4ad6` (schema 162) | DASH-R7E: Customers rankings, customer page, notes, abandoned carts, Inbox (proxy fix in E423) |
+| E423 | release83 `b43be739c852327a` | Customer routes fix: customer page, notes, carts and Disable/Delete on `/api/admin-customers` |
 | E418 | release78 `ff1f2476ba6ad41b` (schema 157) | Edit orders -> Delivered: close an order another courier delivered; Daftra records COD cash once; PDC untouched |
 
 ### Order cancel (E414), as the owner decided
@@ -77,7 +78,8 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
    and on the stock job.
 5. Daftra test leftovers: empty the Daftra trash (draft invoice 434), then delete client 579.
 6. For cancelled orders, cancel the AWB on PDC's site.
-7. The owner's "normal tests" of E413, E414 and a real Google sign-in (E415/E416).
+7. The owner's "normal tests" of E413, E414 and a real Google sign-in (E415/E416); signed in, open a customer page,
+   add a note and open Abandoned carts (E423).
 8. Optional: Google brand verification, so Google shows the store name and logo.
 9. Older, still open: Paymob mobile wallets wait for an online UIG integration ID; Apple Pay needs the
    Apple merchant setup (see memory notes and the roadmap).
@@ -85,7 +87,7 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 ## 4. Next development
 
 1. **DASH-R7C Product editor** — done as E417 (release77). The owner checks the live editor (Edit, Add, Scan item).
-2. DASH-R7E done as E422; the E423 fix (customer routes under `/api/admin-customers`, commit `e0c0e45`, `make-release83.py`) needs the owner's OK. Then R7F (search and polish), per the plan.
+2. DASH-R7E done as E422 and E423 (customer routes under `/api/admin-customers`, release83). Next: R7F (search and polish), per the plan. Next app-only release copies `make-release83.py`.
 3. PDC-UNCERTAIN-01 follow-up: keep PDC's reply class when a booking ends uncertain.
 4. RESET-COVERAGE-01: system reset must cover the newer tables and functions (`private.auth_email_hook`, the bundle tables, `customer_notes` too).
 5. DAFTRA-PDF-01: Daftra's own invoice PDF cannot be fetched by API.
