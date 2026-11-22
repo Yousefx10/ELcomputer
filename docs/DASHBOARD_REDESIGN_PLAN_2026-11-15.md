@@ -4,7 +4,7 @@ The owner asked for a complete redesign of the Dashboard: look, UX, logic and mi
 This plan checks what the first plan ([DASHBOARD_REFRESH_PLAN_2026-11-09.md](DASHBOARD_REFRESH_PLAN_2026-11-09.md))
 delivered, lists what is left, and proposes the next releases. Each release needs the owner's OK.
 
-Live now: release84 `9f7e12ee215d739b`, commit `1ded966`, schema 162 (E424 DASH-R7F; E423 customer routes fix; E422 DASH-R7E; E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
+Live now: release85 `434edfa36c1de012`, commit `5d9aa17`, schema 162 (E425 Arabic server messages; E424 DASH-R7F; E423 customer routes fix; E422 DASH-R7E; E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
 "Check with Paymob" waits for a legacy Paymob API key on the server.
 
 ## 1. What is done (live)
@@ -333,5 +333,11 @@ passed (15:56 UTC) and the new routes reach the app.
 | Login | `/dashboard/login` stands alone on the kit; sign-in logic unchanged |
 | DASH-ERRORS-01 | No database text in the remaining routes; Arabic for new and 57 common messages |
 
-Still open: DASH-DARK-01 (screen-by-screen dark pass of the older B-group screens) and DASH-ERRORS-AR-01 (about 300
-older server messages fall back to the generic Arabic "Request failed"). Contract: `docs/dashboard-r7f.md` (app repo).
+Still open: DASH-DARK-01 (screen-by-screen dark pass of the older B-group screens). Contract: `docs/dashboard-r7f.md` (app repo).
+
+## 11. DASH-ERRORS-AR-01 Arabic server messages: done 22 November as E425
+
+Owner: "Arabic messages", then "Commit and build". App only (schema 162), release85 `434edfa36c1de012`, commit
+`5d9aa17`; both verifies passed (22:41 UTC). 1,253 server and database messages now have Arabic: 1,227 exact
+texts and 26 with values. `tests/server-messages-arabic.test.mjs` fails when a new message has no Arabic.
+Contract: `docs/server-messages-arabic.md` (app repo).

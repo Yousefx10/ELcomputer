@@ -1,6 +1,6 @@
 # Session handoff — 21 November 2026
 
-Read this first in a new conversation. It covers the sessions of 15–22 November 2026 (E411 to E424) and
+Read this first in a new conversation. It covers the sessions of 15–22 November 2026 (E411 to E425) and
 everything still open. Older history stays in [the main handoff](HANDOFF_2026-11-09.md), the
 [master roadmap](ELCOMPUTER_MASTER_ROADMAP.md), `PROJECT_STATE.md` and `CODEX_HANDOFF.md`.
 
@@ -11,10 +11,10 @@ This repository is **public**. Server access, keys and other private details are
 
 | Item | Value |
 |---|---|
-| App release | `9f7e12ee215d739b` (release84, E424), installed 22 Nov 15:45 UTC |
-| Source | `1ded966` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
+| App release | `434edfa36c1de012` (release85, E425), installed 22 Nov 22:31 UTC |
+| Source | `5d9aa17` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
 | Database schema | 162, latest migration `20261125100000_customers_r7e` (E422) |
-| Rollback | point `current` at release83 `b43be739c852327a` and restart (database stays at 162) |
+| Rollback | point `current` at release84 `9f7e12ee215d739b` and restart (database stays at 162) |
 | Docs branch | `claude/handoffs-20261108` in this checkout (local, not pushed) |
 | Server drop-ins added this session | `zz-shutdown.conf` (`NITRO_SHUTDOWN_TIMEOUT=5000`), `zz-google-signin.conf` (Google client ID) |
 | Monitor | WARNING with the usual payment-verification exceptions; no critical alerts |
@@ -38,6 +38,7 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 | E421 | release81 `5f5dd7fd92b64836` (schema 161) | DASH-R7D: order History, orders export, customer delete check, Returns and claims on the kit |
 | E422 | release82 `6b9360355b9e4ad6` (schema 162) | DASH-R7E: Customers rankings, customer page, notes, abandoned carts, Inbox (proxy fix in E423) |
 | E423 | release83 `b43be739c852327a` | Customer routes fix: customer page, notes, carts and Disable/Delete on `/api/admin-customers` |
+| E425 | release85 `434edfa36c1de012` | Arabic for 1,253 server and database messages (DASH-ERRORS-AR-01) |
 | E424 | release84 `9f7e12ee215d739b` | DASH-R7F: top-bar search, products grid, Documents storage, images in Pages and Help, login page, plain errors |
 | E418 | release78 `ff1f2476ba6ad41b` (schema 157) | Edit orders -> Delivered: close an order another courier delivered; Daftra records COD cash once; PDC untouched |
 
@@ -81,7 +82,7 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 6. For cancelled orders, cancel the AWB on PDC's site.
 7. The owner's "normal tests" of E413, E414 and a real Google sign-in (E415/E416); signed in, open a customer page,
    add a note and open Abandoned carts (E423); try the top-bar search, the Products grid, Documents storage and an
-   image in a page (E424).
+   image in a page (E424); in Arabic, check that a Dashboard error shows Arabic (E425).
 8. Optional: Google brand verification, so Google shows the store name and logo.
 9. Older, still open: Paymob mobile wallets wait for an online UIG integration ID; Apple Pay needs the
    Apple merchant setup (see memory notes and the roadmap).
@@ -89,7 +90,7 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 ## 4. Next development
 
 1. **DASH-R7C Product editor** — done as E417 (release77). The owner checks the live editor (Edit, Add, Scan item).
-2. DASH-R7E done as E422 and E423; DASH-R7F done as E424 (release84). Left from the plan: DASH-DARK-01 (screen-by-screen dark pass) and DASH-ERRORS-AR-01 (about 300 older server messages without Arabic). Next app-only release copies `make-release84.py`.
+2. DASH-R7E done as E422 and E423; DASH-R7F done as E424 (release84); DASH-ERRORS-AR-01 done as E425 (release85, 1,253 messages). Left from the plan: DASH-DARK-01 (screen-by-screen dark pass). Next app-only release copies `make-release85.py`.
 3. PDC-UNCERTAIN-01 follow-up: keep PDC's reply class when a booking ends uncertain.
 4. RESET-COVERAGE-01: system reset must cover the newer tables and functions (`private.auth_email_hook`, the bundle tables, `customer_notes` too).
 5. DAFTRA-PDF-01: Daftra's own invoice PDF cannot be fetched by API.
