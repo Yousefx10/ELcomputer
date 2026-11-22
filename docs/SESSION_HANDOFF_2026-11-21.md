@@ -1,6 +1,6 @@
 # Session handoff — 21 November 2026
 
-Read this first in a new conversation. It covers the session of 15–21 November 2026 (E411 to E421) and
+Read this first in a new conversation. It covers the sessions of 15–22 November 2026 (E411 to E422) and
 everything still open. Older history stays in [the main handoff](HANDOFF_2026-11-09.md), the
 [master roadmap](ELCOMPUTER_MASTER_ROADMAP.md), `PROJECT_STATE.md` and `CODEX_HANDOFF.md`.
 
@@ -11,10 +11,10 @@ This repository is **public**. Server access, keys and other private details are
 
 | Item | Value |
 |---|---|
-| App release | `5f5dd7fd92b64836` (release81, E421), installed 21 Nov 20:49 UTC |
-| Source | `017ffd4` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
-| Database schema | 161, latest migration `20261124100000_order_history` (E421) |
-| Rollback | point `current` at release80 `90babf158301b480` and restart (database can stay at 161) |
+| App release | `6b9360355b9e4ad6` (release82, E422), installed 22 Nov 09:58 UTC |
+| Source | `98a6b87` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
+| Database schema | 162, latest migration `20261125100000_customers_r7e` (E422) |
+| Rollback | point `current` at release81 `5f5dd7fd92b64836` and restart (database can stay at 162) |
 | Docs branch | `claude/handoffs-20261108` in this checkout (local, not pushed) |
 | Server drop-ins added this session | `zz-shutdown.conf` (`NITRO_SHUTDOWN_TIMEOUT=5000`), `zz-google-signin.conf` (Google client ID) |
 | Monitor | WARNING with the usual payment-verification exceptions; no critical alerts |
@@ -36,6 +36,7 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 | E419 | release79 `04d423144d6d8659` (schema 159) | PDC booking recovery (automatic check every 5 min, rebook once); delivered SMS and email (on) |
 | E420 | release80 `90babf158301b480` (schema 160) | Product bundles: Products > Bundles, suggestions, automatic bundles, own prices or a bundle discount |
 | E421 | release81 `5f5dd7fd92b64836` (schema 161) | DASH-R7D: order History, orders export, customer delete check, Returns and claims on the kit |
+| E422 | release82 `6b9360355b9e4ad6` (schema 162) | DASH-R7E: Customers rankings, customer page, notes, abandoned carts, Inbox (customer page, notes, carts and Disable/Delete wait for E423) |
 | E418 | release78 `ff1f2476ba6ad41b` (schema 157) | Edit orders -> Delivered: close an order another courier delivered; Daftra records COD cash once; PDC untouched |
 
 ### Order cancel (E414), as the owner decided
@@ -84,16 +85,16 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 ## 4. Next development
 
 1. **DASH-R7C Product editor** — done as E417 (release77). The owner checks the live editor (Edit, Add, Scan item).
-2. DASH-R7D done as E421. Next: R7E (customers), then R7F (search and polish), per the plan.
+2. DASH-R7E done as E422; the E423 fix (customer routes under `/api/admin-customers`, commit `e0c0e45`, `make-release83.py`) needs the owner's OK. Then R7F (search and polish), per the plan.
 3. PDC-UNCERTAIN-01 follow-up: keep PDC's reply class when a booking ends uncertain.
-4. RESET-COVERAGE-01: system reset must cover the newer tables and functions (`private.auth_email_hook`, the bundle tables too).
+4. RESET-COVERAGE-01: system reset must cover the newer tables and functions (`private.auth_email_hook`, the bundle tables, `customer_notes` too).
 5. DAFTRA-PDF-01: Daftra's own invoice PDF cannot be fetched by API.
 6. Stale tests that fail the same way on the live commit: `paymob-security` 3, `public-signup-readiness` 10
    (its harness lacks `createPasswordRecovery`), `ui-localization` 1. Known baseline failures:
    `dashboard-access` 1, `dashboard-reads` 1, `daftra-erp-database` 2, `quick-setup-progress` 1,
    `system-reset-compatibility` 8, `system-reset-database` 12; `private-packing-videos` needs ffmpeg.
 7. Unknown until the first real card cancel: whether Daftra deletes an invoice that still has a payment.
-8. The wallet switch (`wallet-switch-e399`) must read `../release81` and expect schema 161 before its next use.
+8. The wallet switch (`wallet-switch-e399`) must read the current release and expect schema 162 before its next use.
 9. Delivered SMS/email: done in E419 (on). PDC booking recovery: done in E419 (PDC-UNCERTAIN-01 follow-up).
 11. DASH-R7D: done in E421. Give "Export orders" to staff who need it (Team). Status history starts 21 Nov 20:49 UTC.
 10. Bundles: done in E420. The owner creates the first bundles; Paymob email drafted (wallets, valU, Pixel card and Apple Pay).

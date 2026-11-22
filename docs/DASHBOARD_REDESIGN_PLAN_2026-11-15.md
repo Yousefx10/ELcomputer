@@ -4,7 +4,7 @@ The owner asked for a complete redesign of the Dashboard: look, UX, logic and mi
 This plan checks what the first plan ([DASHBOARD_REFRESH_PLAN_2026-11-09.md](DASHBOARD_REFRESH_PLAN_2026-11-09.md))
 delivered, lists what is left, and proposes the next releases. Each release needs the owner's OK.
 
-Live now: release81 `5f5dd7fd92b64836`, commit `017ffd4`, schema 161 (E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
+Live now: release82 `6b9360355b9e4ad6`, commit `98a6b87`, schema 162 (E422 DASH-R7E; E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
 "Check with Paymob" waits for a legacy Paymob API key on the server.
 
 ## 1. What is done (live)
@@ -280,3 +280,38 @@ except: the claims list filters by status and type in one row (no per-status cou
 page puts Staff actions first in the side column. Checks: `order-history-native` 4/4, `order-history-routes-native`
 3/3, `dashboard-r7d` 3/3, `dashboard-r7d-browser` 32/32, `dashboard-returns-browser` 10/10 (caught a phone-width
 overflow, fixed); regression set equal to the live baseline. Contract: `docs/order-history.md` (app repo).
+
+## 9. DASH-R7E Customers: plan and build (22 November)
+
+Branch `dash-r7e-customers` from `product-modern` `017ffd4`, worktree `../work-dash-r7e`. One migration (schema 162).
+Owner request 22 Nov: start DASH-R7E and list customers by most visits, most orders, most wallet money "and like
+that"; no AI captions. Owner choices: build with the migration; abandoned carts as a list with contact links (nothing
+sent); one inbox for support tickets, live chats, CRM cases and return claims. Live facts (read-only 22 Nov): 556
+customers, 35 with signed-in visits (208 of 16,991 sessions), 20 buyers, 13 wallets, 19 carts with items, 5 open
+tickets, 0 chats, 0 CRM cases, 0 claims. The ranking query runs in 3 ms on live data.
+
+- **Customers** (`/dashboard/customers`): kit list with sort chips (Newest, Most orders, Most spent, Most visits, Wallet
+  balance, Last visit, Cart value), filter chips (All, Bought before, Wallet money, Items in cart, Disabled), one
+  search (name, email or phone), columns on desktop and the sorted number first on phones. Sort, filter, search and
+  page stay in the address. One plain line under the chips only for Visits (signed in only) and Spent (delivered and
+  completed). Moved out of Team; the old address redirects.
+- **Customer page** (`/dashboard/customers/:id`, DASH-CUSTOMER-01): header with Call, WhatsApp and Email; facts
+  (orders, spent, visits, wallet, accepted); Orders (opens the order panel; All orders opens Orders searched by email);
+  Cart; Support (tickets, chats, claims, by permission); Viewed products; Contact; Wallet (now a kit panel); staff
+  Notes (Customers manage writes; log keeps ids only); Account (Disable, Delete with the R7D refusal).
+- **Abandoned carts** (`/dashboard/carts`, DASH-CARTS-01): signed-in carts unchanged over 1 hour, 1 day or 7 days, with
+  value, items, last change, last order and contact links.
+- **Inbox** (`/dashboard/inbox`, DASH-INBOX-01): Open/Closed, source chips with open counts, Assigned to me, search;
+  rows open the ticket, chat, CRM case (`?activity=`) or claim. Replaces the *Support tickets* menu entry; the tickets
+  alert opens it.
+- Contract: `docs/customers.md` (app repo). Release tooling: `release-tools/make-release82.py`, `build-release82.sh`.
+
+**Checks.** `customers-r7e-native` 7/7, `customers-r7e-routes-native` 5/5, `dashboard-customers-browser` 34/34
+(rewritten for the new pages; EN/AR × light/dark × 390/1440 plus view-only staff), typecheck and build. Regression set
+(37 files) fails only the live commit's known cases; `dashboard-payments-browser` needed the new tickets alert link
+(10/10 after the update).
+
+**Done 22 November as E422.** Live as release82 `6b9360355b9e4ad6` (commit `98a6b87`, schema 162); both verifies passed
+(10:09 UTC). Found live: the Caddy customer rule passes only `GET /api/customer-users` and `/api/customer-users/:id`, so
+the customer page reads, notes, carts and customer Disable/Delete answer 403 (Disable/Delete always did). Fix `e0c0e45`
+moves them to `/api/admin-customers/*`; ready as E423 (app only) for the owner's OK. Next: DASH-R7F.

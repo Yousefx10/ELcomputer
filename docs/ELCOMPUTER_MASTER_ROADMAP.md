@@ -9,10 +9,55 @@ website/database/provider access, import, deployment or push occurred.
 
 Earlier current-v3 exports have different plaintext digests and cannot replace
 the approved primary by filename/count alone. Catalog, core history and selected
-family imports remain consumed. E421 is the latest release: DASH-R7D (order History, orders export, customer delete check, Returns and claims on the kit), live as release81 5f5dd7fd92b64836 (one migration, schema 161). Before it, E420 (product bundles, release80 90babf158301b480, schema 160). Before it, E419 (PDC booking recovery and the delivered SMS/email, release79 04d423144d6d8659, schema 159). Before it, E418 (Edit orders -> Delivered, release78 ff1f2476ba6ad41b, schema 157). Before it, E417 (the one-page product editor, release77 655cb98159cf8328). Before it, E416 (the Google button's dark-mode fix, release76 c2a271c8f5c008f0). Before it, E415 (Google's own sign-in button on the login page, GOOGLE-BUTTON-01; on since 19 Nov 14:40 UTC, Google now names elcomputer.net; release75 30500193bb702bdb). Before it, E414 (order cancel, release74 03177fdbf9e6de8a, schema 156). Next: DASH-R7E (customers). The wallet switch must now point at release81 and check schema 161. Before it, E413 (email templates, Supabase email hook, Google sign-in switch; release73 eb04b8939f536ec8, schema 155), E412 (bill logo, release72 110af678bd4a95e2), E411 (Settings pages redesign, release71 fe19492976b6d80f), E410 (Daftra stock refresh keeps an unknown cost empty; release70 7577f4da61249bbe, schema 154), E409 (Daftra jobs that need a person, shared Daftra products; release69 c01bc876e6ddfddd, schema 153), E408 (Payments rebuilt around open cases and the alerts bell, release68 b2e67e3585bb44ce, schema 153), E407 (store name in the menu, release67 5d9cd84582b451a7), E406 (menu, Settings menu, Quick Setup; release66 9f7526e3145e50a1), E405 (Meta Purchase for cash orders when placed, Sales report breakdown; release65 20b74d959d8fe18b, schema 152), E404 (customer account changes need users.manage, release64 323a3854a7d59f91, app only), E403 (Edit orders courier panel and the "no booking at PDC" release as release63 5ac5d29991c7e7a4, schema 150; TESTproduct2026 deleted; the 23 Oct test order completed), E402 (item tracking and the Hot offers look as release62 d556a53daca1bfac, schema 149), E401 (Meta tracking as release61 dda84e69ed01604a), E400 (Import / Export as release60 647ed8a54ca140c4), E399 (Paymob mobile wallets live as release59 9c2eff838f163fc9, schema 148; wallets closed again after Paymob refused the in_store UIG 5904481; waiting for an online UIG integration) and E398 (wallet with card and Apple Pay, coverage setting, old-password fix, full-delivery governorates, Daftra button route, green Hot offers live as release58 5827bfd63032aab4, schema 148). E397 put 513 old customers on the new site with 13 wallets (1,069 EGP); E396 was the plan. Start with docs/HANDOFF_2026-11-09.md;
+family imports remain consumed. E422 is the latest release: DASH-R7E (customer rankings, one customer page, abandoned carts, staff notes, one inbox), live as release82 6b9360355b9e4ad6 (one migration, schema 162); its customer page, notes, carts and customer Disable/Delete wait for the E423 fix (the proxy passes only reads on /api/customer-users). Before it, E421 (DASH-R7D order History, orders export, customer delete check, Returns and claims on the kit; release81 5f5dd7fd92b64836, schema 161). Before it, E420 (product bundles, release80 90babf158301b480, schema 160). Before it, E419 (PDC booking recovery and the delivered SMS/email, release79 04d423144d6d8659, schema 159). Before it, E418 (Edit orders -> Delivered, release78 ff1f2476ba6ad41b, schema 157). Before it, E417 (the one-page product editor, release77 655cb98159cf8328). Before it, E416 (the Google button's dark-mode fix, release76 c2a271c8f5c008f0). Before it, E415 (Google's own sign-in button on the login page, GOOGLE-BUTTON-01; on since 19 Nov 14:40 UTC, Google now names elcomputer.net; release75 30500193bb702bdb). Before it, E414 (order cancel, release74 03177fdbf9e6de8a, schema 156). Next: E423 (the customer routes fix, ready), then DASH-R7F. The wallet switch must now point at the current release and check schema 162. Before it, E413 (email templates, Supabase email hook, Google sign-in switch; release73 eb04b8939f536ec8, schema 155), E412 (bill logo, release72 110af678bd4a95e2), E411 (Settings pages redesign, release71 fe19492976b6d80f), E410 (Daftra stock refresh keeps an unknown cost empty; release70 7577f4da61249bbe, schema 154), E409 (Daftra jobs that need a person, shared Daftra products; release69 c01bc876e6ddfddd, schema 153), E408 (Payments rebuilt around open cases and the alerts bell, release68 b2e67e3585bb44ce, schema 153), E407 (store name in the menu, release67 5d9cd84582b451a7), E406 (menu, Settings menu, Quick Setup; release66 9f7526e3145e50a1), E405 (Meta Purchase for cash orders when placed, Sales report breakdown; release65 20b74d959d8fe18b, schema 152), E404 (customer account changes need users.manage, release64 323a3854a7d59f91, app only), E403 (Edit orders courier panel and the "no booking at PDC" release as release63 5ac5d29991c7e7a4, schema 150; TESTproduct2026 deleted; the 23 Oct test order completed), E402 (item tracking and the Hot offers look as release62 d556a53daca1bfac, schema 149), E401 (Meta tracking as release61 dda84e69ed01604a), E400 (Import / Export as release60 647ed8a54ca140c4), E399 (Paymob mobile wallets live as release59 9c2eff838f163fc9, schema 148; wallets closed again after Paymob refused the in_store UIG 5904481; waiting for an online UIG integration) and E398 (wallet with card and Apple Pay, coverage setting, old-password fix, full-delivery governorates, Daftra button route, green Hot offers live as release58 5827bfd63032aab4, schema 148). E397 put 513 old customers on the new site with 13 wallets (1,069 EGP); E396 was the plan. Start with docs/HANDOFF_2026-11-09.md;
 the earlier general Claude guide now points to it. Existing text/work is preserved.
 Next: Claude selects the requested missing content and performs a bounded offline
 projection before proposing any new, separately approved production delta.
+
+# E422 — DASH-R7E CUSTOMERS, LIVE as release82 6b9360355b9e4ad6 (one migration, schema 162) — 22 November 2026
+
+Owner: "start next, DASH-R7E (customers). also: list me the customers by, who the most visits the website, or the most
+do orders, or who the most have money in the wallet, and like that!" (no AI captions), then "Commit and build". Owner
+choices 22 Nov: build with the migration; abandoned carts as a list with contact links (nothing sent); one inbox for
+support tickets, live chats, CRM cases and return claims.
+
+**Change.** Commit `98a6b87` (branch `dash-r7e-customers` from `017ffd4`). Not pushed.
+- Migration `20261125100000_customers_r7e` (162): `public.customer_notes` (staff notes; RLS, service role only) and
+  server-only reads `public.customer_directory`, `public.customer_overview`, `public.abandoned_carts`,
+  `public.staff_inbox` (with `private.staff_can`, `private.customer_cart_summary`). Each checks the Dashboard
+  permission again. No existing row or function changed.
+- Customers (`/dashboard/customers`): sort by newest, orders, spent, visits, wallet, last visit or cart value; filter
+  by bought before, wallet money, items in cart or disabled; search by name, email or phone. Moved out of Team; the
+  old link redirects. Visits count only signed-in sessions; spent counts completed and delivered orders.
+- Customer page (`/dashboard/customers/:id`): numbers, orders, open cart, tickets/chats/claims by permission, viewed
+  products, Call/WhatsApp/Email, wallet (kit panel), staff notes (Customers manage; log keeps ids only), account.
+- Abandoned carts (`/dashboard/carts`): over 1 hour, 1 day or 7 days, with value and contact links.
+- Inbox (`/dashboard/inbox`): replaces the Support tickets menu entry; the tickets alert opens it; CRM opens a case
+  from `?activity=`; Orders reads `?search=`.
+- Contract: `docs/customers.md` in the app repository.
+
+**Evidence.** Local: `customers-r7e-native` 7/7, `customers-r7e-routes-native` 5/5, `dashboard-customers-browser` 34/34
+(EN/AR, light/dark, 390/1440, view-only staff); a 37-file regression set fails only the live commit's known cases
+(`dashboard-payments-browser` updated for the tickets alert link, 10/10). Read-only live timing before release: the
+ranking query runs in 3 ms over 556 customers. Release: typecheck and build pass; `COMPILED_RETAINED_ARTIFACT_PASS`
+(16515 assets, 19 API checks); preflight 09:56; `E422_SCHEMA162_COMMITTED` 09:58:34; `E422_INSTALLED` 09:58:48 (one
+restart, pause 5.6 s, no provider calls); verify `E422_AWAITING_NATURAL_MON` 09:59:08 (`MIGRATED_SCHEMA162`),
+`E422_INSTALLED_NATURAL_MON_PASS` 10:09:33. Live read-only check: schema 162; top visits 66, 55, 15, 11, 6; top orders
+3, 2, 2, 1, 1; top wallets 200 then 100s; 19 carts over 1 hour (27,907 EGP); inbox 5 open tickets; 0 notes; the list and
+inbox answer 401 without sign-in.
+
+**Found live (PROXY-CUSTOMERS-01).** The Caddy `@customer_access` rule (`scripts/customer-access/policy.json`) passes only
+`GET /api/customer-users` and `GET /api/customer-users/:id`. So the new customer page reads (overview, notes), notes
+writes and abandoned carts answer 403 "Unavailable", and the customer page shows its load error. Customer Disable and
+Delete (PATCH/DELETE `/api/customer-users/:id`) had always answered 403 there, before E422 too. Fix ready, not
+released: commit `e0c0e45` on `dash-r7e-customers` moves these to `/api/admin-customers/*` (proxied like every other
+staff route; same handlers, permissions and SQL checks); routes 6/6, browser 34/34, typecheck and build pass. Release
+tooling: `make-release83.py` / `build-release83.sh` (app only, schema 162, predecessor `6b9360355b9e4ad6`).
+
+**Rollback.** Point `current` at release81 `5f5dd7fd92b64836` and restart; the database can stay at 162. **Next:** E423
+(the fix) with the owner's OK; then DASH-R7F. Next migration release copies `make-release82.py`; next app-only copies
+`make-release83.py`.
+
 
 # E421 — DASH-R7D ORDERS FOLLOW-UPS, LIVE as release81 5f5dd7fd92b64836 (one migration, schema 161) — 21 November 2026
 
