@@ -4,7 +4,7 @@ The owner asked for a complete redesign of the Dashboard: look, UX, logic and mi
 This plan checks what the first plan ([DASHBOARD_REFRESH_PLAN_2026-11-09.md](DASHBOARD_REFRESH_PLAN_2026-11-09.md))
 delivered, lists what is left, and proposes the next releases. Each release needs the owner's OK.
 
-Live now: release82 `6b9360355b9e4ad6`, commit `98a6b87`, schema 162 (E422 DASH-R7E; E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
+Live now: release84 `9f7e12ee215d739b`, commit `1ded966`, schema 162 (E424 DASH-R7F; E423 customer routes fix; E422 DASH-R7E; E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
 "Check with Paymob" waits for a legacy Paymob API key on the server.
 
 ## 1. What is done (live)
@@ -318,3 +318,20 @@ moves them to `/api/admin-customers/*`; ready as E423 (app only) for the owner's
 
 **E423, 22 November.** The fix is live as release83 `b43be739c852327a` (commit `e0c0e45`, app only); both verifies
 passed (14:49 UTC) and the new routes reach the app. Next: DASH-R7F.
+
+## 10. DASH-R7F Search and polish: done 22 November as E424
+
+Owner: "Go Ahead for the next. build then deploy". App only (schema 162), release84 `9f7e12ee215d739b`, commit `1ded966`; both verifies
+passed (15:56 UTC) and the new routes reach the app.
+
+| ID | Done |
+|---|---|
+| DASH-SEARCH-01 | Top-bar search: orders, customers, products (five each, per permission); `/` or Ctrl+K; overlay on phones |
+| PROD-06 | Products List/Grid switch, kept per browser |
+| DOC-01 | Documents storage used by kind (totals only; Upload and manage documents) |
+| DASH-CONTENT-IMG-01 | Add image in Pages and Help; only `/uploads/` images render; `help_articles` upload section |
+| Login | `/dashboard/login` stands alone on the kit; sign-in logic unchanged |
+| DASH-ERRORS-01 | No database text in the remaining routes; Arabic for new and 57 common messages |
+
+Still open: DASH-DARK-01 (screen-by-screen dark pass of the older B-group screens) and DASH-ERRORS-AR-01 (about 300
+older server messages fall back to the generic Arabic "Request failed"). Contract: `docs/dashboard-r7f.md` (app repo).
