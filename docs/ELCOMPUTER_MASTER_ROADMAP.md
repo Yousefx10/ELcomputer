@@ -9,10 +9,55 @@ website/database/provider access, import, deployment or push occurred.
 
 Earlier current-v3 exports have different plaintext digests and cannot replace
 the approved primary by filename/count alone. Catalog, core history and selected
-family imports remain consumed. E425 is the latest release: Arabic for 1,253 server and database messages (DASH-ERRORS-AR-01), live as release85 434edfa36c1de012 (app only, schema 162). Before it, E424 (DASH-R7F top-bar search, products grid, Documents storage, images in Pages and Help, standalone login page, plain errors; release84 9f7e12ee215d739b). Before it, E423 (the customer routes fix on /api/admin-customers; release83 b43be739c852327a). Before it, E422 (DASH-R7E customer rankings, one customer page, abandoned carts, staff notes, one inbox; release82 6b9360355b9e4ad6, one migration, schema 162). Before it, E421 (DASH-R7D order History, orders export, customer delete check, Returns and claims on the kit; release81 5f5dd7fd92b64836, schema 161). Before it, E420 (product bundles, release80 90babf158301b480, schema 160). Before it, E419 (PDC booking recovery and the delivered SMS/email, release79 04d423144d6d8659, schema 159). Before it, E418 (Edit orders -> Delivered, release78 ff1f2476ba6ad41b, schema 157). Before it, E417 (the one-page product editor, release77 655cb98159cf8328). Before it, E416 (the Google button's dark-mode fix, release76 c2a271c8f5c008f0). Before it, E415 (Google's own sign-in button on the login page, GOOGLE-BUTTON-01; on since 19 Nov 14:40 UTC, Google now names elcomputer.net; release75 30500193bb702bdb). Before it, E414 (order cancel, release74 03177fdbf9e6de8a, schema 156). Next: the owner's choice (DASH-DARK-01, RESET-COVERAGE-01). The wallet switch must now point at the current release and check schema 162. Before it, E413 (email templates, Supabase email hook, Google sign-in switch; release73 eb04b8939f536ec8, schema 155), E412 (bill logo, release72 110af678bd4a95e2), E411 (Settings pages redesign, release71 fe19492976b6d80f), E410 (Daftra stock refresh keeps an unknown cost empty; release70 7577f4da61249bbe, schema 154), E409 (Daftra jobs that need a person, shared Daftra products; release69 c01bc876e6ddfddd, schema 153), E408 (Payments rebuilt around open cases and the alerts bell, release68 b2e67e3585bb44ce, schema 153), E407 (store name in the menu, release67 5d9cd84582b451a7), E406 (menu, Settings menu, Quick Setup; release66 9f7526e3145e50a1), E405 (Meta Purchase for cash orders when placed, Sales report breakdown; release65 20b74d959d8fe18b, schema 152), E404 (customer account changes need users.manage, release64 323a3854a7d59f91, app only), E403 (Edit orders courier panel and the "no booking at PDC" release as release63 5ac5d29991c7e7a4, schema 150; TESTproduct2026 deleted; the 23 Oct test order completed), E402 (item tracking and the Hot offers look as release62 d556a53daca1bfac, schema 149), E401 (Meta tracking as release61 dda84e69ed01604a), E400 (Import / Export as release60 647ed8a54ca140c4), E399 (Paymob mobile wallets live as release59 9c2eff838f163fc9, schema 148; wallets closed again after Paymob refused the in_store UIG 5904481; waiting for an online UIG integration) and E398 (wallet with card and Apple Pay, coverage setting, old-password fix, full-delivery governorates, Daftra button route, green Hot offers live as release58 5827bfd63032aab4, schema 148). E397 put 513 old customers on the new site with 13 wallets (1,069 EGP); E396 was the plan. Start with docs/HANDOFF_2026-11-09.md;
+family imports remain consumed. E426 is the latest release: the Dashboard dark mode pass (DASH-DARK-01), live as release86 484fd6c53908d99d (app only, schema 162). Before it, E425 (Arabic for 1,253 server and database messages; release85 434edfa36c1de012). Before it, E424 (DASH-R7F top-bar search, products grid, Documents storage, images in Pages and Help, standalone login page, plain errors; release84 9f7e12ee215d739b). Before it, E423 (the customer routes fix on /api/admin-customers; release83 b43be739c852327a). Before it, E422 (DASH-R7E customer rankings, one customer page, abandoned carts, staff notes, one inbox; release82 6b9360355b9e4ad6, one migration, schema 162). Before it, E421 (DASH-R7D order History, orders export, customer delete check, Returns and claims on the kit; release81 5f5dd7fd92b64836, schema 161). Before it, E420 (product bundles, release80 90babf158301b480, schema 160). Before it, E419 (PDC booking recovery and the delivered SMS/email, release79 04d423144d6d8659, schema 159). Before it, E418 (Edit orders -> Delivered, release78 ff1f2476ba6ad41b, schema 157). Before it, E417 (the one-page product editor, release77 655cb98159cf8328). Before it, E416 (the Google button's dark-mode fix, release76 c2a271c8f5c008f0). Before it, E415 (Google's own sign-in button on the login page, GOOGLE-BUTTON-01; on since 19 Nov 14:40 UTC, Google now names elcomputer.net; release75 30500193bb702bdb). Before it, E414 (order cancel, release74 03177fdbf9e6de8a, schema 156). Next: the owner's choice (RESET-COVERAGE-01 or an item from the 23 Nov review). The wallet switch must now point at the current release and check schema 162. Before it, E413 (email templates, Supabase email hook, Google sign-in switch; release73 eb04b8939f536ec8, schema 155), E412 (bill logo, release72 110af678bd4a95e2), E411 (Settings pages redesign, release71 fe19492976b6d80f), E410 (Daftra stock refresh keeps an unknown cost empty; release70 7577f4da61249bbe, schema 154), E409 (Daftra jobs that need a person, shared Daftra products; release69 c01bc876e6ddfddd, schema 153), E408 (Payments rebuilt around open cases and the alerts bell, release68 b2e67e3585bb44ce, schema 153), E407 (store name in the menu, release67 5d9cd84582b451a7), E406 (menu, Settings menu, Quick Setup; release66 9f7526e3145e50a1), E405 (Meta Purchase for cash orders when placed, Sales report breakdown; release65 20b74d959d8fe18b, schema 152), E404 (customer account changes need users.manage, release64 323a3854a7d59f91, app only), E403 (Edit orders courier panel and the "no booking at PDC" release as release63 5ac5d29991c7e7a4, schema 150; TESTproduct2026 deleted; the 23 Oct test order completed), E402 (item tracking and the Hot offers look as release62 d556a53daca1bfac, schema 149), E401 (Meta tracking as release61 dda84e69ed01604a), E400 (Import / Export as release60 647ed8a54ca140c4), E399 (Paymob mobile wallets live as release59 9c2eff838f163fc9, schema 148; wallets closed again after Paymob refused the in_store UIG 5904481; waiting for an online UIG integration) and E398 (wallet with card and Apple Pay, coverage setting, old-password fix, full-delivery governorates, Daftra button route, green Hot offers live as release58 5827bfd63032aab4, schema 148). E397 put 513 old customers on the new site with 13 wallets (1,069 EGP); E396 was the plan. Start with docs/HANDOFF_2026-11-09.md;
 the earlier general Claude guide now points to it. Existing text/work is preserved.
 Next: Claude selects the requested missing content and performs a bounded offline
 projection before proposing any new, separately approved production delta.
+
+# E426 — DASHBOARD DARK MODE PASS, LIVE as release86 484fd6c53908d99d (app only, schema 162) — 23 November 2026
+
+Owner: "Start dark mode pass" (with questions on the design list, Dashboard UX, login and a custom staff login), then
+"Commit and build".
+
+**Change.** Commit `20ccafc` (branch `dash-dark` from `5d9aa17`; `product-modern` fast-forwarded). Not pushed.
+- DASH-DARK-01 closed: 81 Dashboard screens checked in dark mode. New `--warning` token (amber in light, soft yellow
+  in dark) for warning text in Payments, the alerts bell and Quick Setup's "Not set".
+- Dark values for shades only Dashboard screens use, under `html.dark:has(.dashboard-modern)`: orange, indigo, purple
+  and fuchsia pills; amber-600 and blue-900 text; light amber, red and blue borders. Teleported dialogs are covered;
+  the storefront is unchanged.
+- SMS marketing panel and shipping tariff fields on the theme tokens; the order cancel refusal uses `--danger`.
+- `tests/dashboard-dark-coverage.test.mjs` fails for a Dashboard colour shade without a dark value, or a white panel
+  or fixed amber/red text without a dark rule. Contract: `docs/dashboard-dark-mode.md` in the app repository.
+
+**Evidence.** Local: coverage test 2/2 (fails on the old code). Typecheck and build passed. Screenshot browser files
+(24): 475 passed, 0 failed, before and after. Related set (15 files): the same 5 failures as on the live commit.
+Light mode: Payments and Quick Setup pixel-identical; other differences are fixture dates.
+Release: `CURRENT_APP_ASSETS_MERGED_PASS` (18537 entries); `COMPILED_RETAINED_ARTIFACT_PASS` (17092 assets, 19 API
+checks); preflight 07:52:51 UTC; `E426_INSTALLED` 07:55:13 (one restart, pause 9.1 s, no provider calls); verify
+`E426_AWAITING_NATURAL_MON` 07:55:26 (`PRESERVED_SCHEMA162`), `E426_INSTALLED_NATURAL_MON_PASS` 08:05:50.
+Live without sign-in: home, `/ar` and `/dashboard/login` answer 200; the served entry stylesheet carries the new dark
+shades; admin routes still answer 401. Not checked signed in yet: the Dashboard in dark mode.
+
+**Rollback.** Point `current` at release85 `434edfa36c1de012` and restart; the database stays at 162. **Next:** the
+owner's choice (RESET-COVERAGE-01 or a review item below). Next app-only release copies `make-release86.py`
+(predecessor `484fd6c53908d99d`, base `20ccafc`); next migration release copies `make-release82.py`.
+
+**Review of 23 November (proposed, not authorized).** Each needs the owner's choice.
+- DASH-R7G: 13 pages still use the old page header (`DashboardPageIntro`); 27 files keep large rounded, shadowed
+  cards and 16 large titles. Group C never redesigned: CRM activity dialog, contact picker and paging; customer claim
+  form; order cash panel, shipment tracking, label preview, brand page editor, file details.
+- DASH-CONFIRM-01: 14 native `confirm()` boxes (Pages, Help, product editor, specifications, reviews, brand pages)
+  ignore dark mode; use the kit dialog.
+- DASH-BUTTON-01: one primary button; 9 files use a raw `bg-blue-600`.
+- DASH-NOTICE-01: one shared saved/error notice; each screen reports saves its own way.
+- DASH-TABLES-01: 11 tables only scroll sideways on phones (Email, SMS, ERP settings, media library, tariffs, zone
+  pricing, catalog transfer, order panel, analysis panel).
+- DASH-PAGING-01: only CRM has a paging component.
+- AUTH-BRAND-01: the login page hard-codes "ELCOMPUTER" and the "ELcomputer account" default; the cart says "Sold and
+  shipped by Elcomputer". Use the store name. Also: brand colour on the submit button, a one-line returning-customer
+  note, a terms line at signup.
+- STAFF-LOGIN-01: staff sign-in options: two-step sign-in (Supabase TOTP) first; optional per-deployment path with the
+  old one closed and a proxy IP limit; own image and welcome line from Settings.
 
 # E425 — ARABIC SERVER MESSAGES, LIVE as release85 434edfa36c1de012 (app only, schema 162) — 22 November 2026
 

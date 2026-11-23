@@ -4,7 +4,7 @@ The owner asked for a complete redesign of the Dashboard: look, UX, logic and mi
 This plan checks what the first plan ([DASHBOARD_REFRESH_PLAN_2026-11-09.md](DASHBOARD_REFRESH_PLAN_2026-11-09.md))
 delivered, lists what is left, and proposes the next releases. Each release needs the owner's OK.
 
-Live now: release85 `434edfa36c1de012`, commit `5d9aa17`, schema 162 (E425 Arabic server messages; E424 DASH-R7F; E423 customer routes fix; E422 DASH-R7E; E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
+Live now: release86 `484fd6c53908d99d`, commit `20ccafc`, schema 162 (E426 dark mode pass; E425 Arabic server messages; E424 DASH-R7F; E423 customer routes fix; E422 DASH-R7E; E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
 "Check with Paymob" waits for a legacy Paymob API key on the server.
 
 ## 1. What is done (live)
@@ -333,7 +333,7 @@ passed (15:56 UTC) and the new routes reach the app.
 | Login | `/dashboard/login` stands alone on the kit; sign-in logic unchanged |
 | DASH-ERRORS-01 | No database text in the remaining routes; Arabic for new and 57 common messages |
 
-Still open: DASH-DARK-01 (screen-by-screen dark pass of the older B-group screens). Contract: `docs/dashboard-r7f.md` (app repo).
+DASH-DARK-01 (screen-by-screen dark pass) was done as E426 (section 12). Contract: `docs/dashboard-r7f.md` (app repo).
 
 ## 11. DASH-ERRORS-AR-01 Arabic server messages: done 22 November as E425
 
@@ -341,3 +341,15 @@ Owner: "Arabic messages", then "Commit and build". App only (schema 162), releas
 `5d9aa17`; both verifies passed (22:41 UTC). 1,253 server and database messages now have Arabic: 1,227 exact
 texts and 26 with values. `tests/server-messages-arabic.test.mjs` fails when a new message has no Arabic.
 Contract: `docs/server-messages-arabic.md` (app repo).
+
+## 12. DASH-DARK-01 dark mode pass: done 23 November as E426
+
+Owner: "Start dark mode pass", then "Commit and build". App only (schema 162), release86 `484fd6c53908d99d`, commit
+`20ccafc`; both verifies passed (08:05 UTC). 81 screens checked in dark mode. Warning text uses `--warning`;
+Dashboard-only dark shades cover pills, text and borders; SMS marketing and shipping tariffs use the theme tokens.
+`tests/dashboard-dark-coverage.test.mjs` fails when a Dashboard colour has no dark value. Contract:
+`docs/dashboard-dark-mode.md` (app repo).
+
+Left from this plan, after the 23 Nov review (each needs the owner's choice): DASH-R7G (old page header on 13 pages,
+old cards, group C screens), DASH-CONFIRM-01, DASH-BUTTON-01, DASH-NOTICE-01, DASH-TABLES-01, DASH-PAGING-01,
+AUTH-BRAND-01 and STAFF-LOGIN-01. Details in the roadmap's E426 entry.
