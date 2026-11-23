@@ -58,6 +58,13 @@ owner's choice (RESET-COVERAGE-01 or a review item below). Next app-only release
   note, a terms line at signup.
 - STAFF-LOGIN-01: staff sign-in options: two-step sign-in (Supabase TOTP) first; optional per-deployment path with the
   old one closed and a proxy IP limit; own image and welcome line from Settings.
+  **Chosen 23 Nov:** two-step first. The owner chose enforcement in the Dashboard, the server and the database, plus
+  a personal opt-in and an owner switch to require it for all staff. Built on branch `staff-mfa` (from `20ccafc`):
+  migration `20261126100000_staff_two_step` (schema 163) with a Data API pre-request check
+  (`pgrst.db_pre_request`), the rule in the shared staff checks, server checks, a code or setup step on the staff
+  login, Sign-in security, and the Team switch and reset. Contract: `docs/staff-two-step.md` (app repo).
+  Local evidence: native and real-PostgREST tests pass; the regression set matches the live commit. Not
+  committed or released; the migration release waits for the owner's approval.
 
 # E425 — ARABIC SERVER MESSAGES, LIVE as release85 434edfa36c1de012 (app only, schema 162) — 22 November 2026
 

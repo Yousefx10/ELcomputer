@@ -92,6 +92,8 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 
 1. **DASH-R7C Product editor** — done as E417 (release77). The owner checks the live editor (Edit, Add, Scan item).
 2. DASH-R7E done as E422 and E423; DASH-R7F done as E424 (release84); DASH-ERRORS-AR-01 done as E425 (release85, 1,253 messages); DASH-DARK-01 done as E426 (release86). The 23 Nov review items (DASH-R7G, DASH-CONFIRM-01, AUTH-BRAND-01, STAFF-LOGIN-01 and others) are in the roadmap's E426 entry. Next app-only release copies `make-release86.py`.
+2a. STAFF-LOGIN-01 two-step sign-in: built on branch `staff-mfa`, not committed or released. The release has one
+   migration (schema 163) and the Data API pre-request setting; it needs the owner's approval. See the roadmap's E426 entry.
 3. PDC-UNCERTAIN-01 follow-up: keep PDC's reply class when a booking ends uncertain.
 4. RESET-COVERAGE-01: system reset must cover the newer tables and functions (`private.auth_email_hook`, the bundle tables, `customer_notes` too).
 5. DAFTRA-PDF-01: Daftra's own invoice PDF cannot be fetched by API.
