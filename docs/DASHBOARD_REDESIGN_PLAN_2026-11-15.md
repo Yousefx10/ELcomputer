@@ -4,7 +4,7 @@ The owner asked for a complete redesign of the Dashboard: look, UX, logic and mi
 This plan checks what the first plan ([DASHBOARD_REFRESH_PLAN_2026-11-09.md](DASHBOARD_REFRESH_PLAN_2026-11-09.md))
 delivered, lists what is left, and proposes the next releases. Each release needs the owner's OK.
 
-Live now: release86 `484fd6c53908d99d`, commit `20ccafc`, schema 162 (E426 dark mode pass; E425 Arabic server messages; E424 DASH-R7F; E423 customer routes fix; E422 DASH-R7E; E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
+Live now: release88 `3b8cdd9557903edc`, commit `773b9cd`, schema 163 (E428 staff two-step sign-in; E426 dark mode pass; E425 Arabic server messages; E424 DASH-R7F; E423 customer routes fix; E422 DASH-R7E; E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
 "Check with Paymob" waits for a legacy Paymob API key on the server.
 
 ## 1. What is done (live)
@@ -353,3 +353,10 @@ Dashboard-only dark shades cover pills, text and borders; SMS marketing and ship
 Left from this plan, after the 23 Nov review (each needs the owner's choice): DASH-R7G (old page header on 13 pages,
 old cards, group C screens), DASH-CONFIRM-01, DASH-BUTTON-01, DASH-NOTICE-01, DASH-TABLES-01, DASH-PAGING-01,
 AUTH-BRAND-01 and STAFF-LOGIN-01. Details in the roadmap's E426 entry.
+
+## 13. STAFF-LOGIN-01 two-step sign-in: live 23 November as E428
+
+Owner: "Staff two-step sign-in", with enforcement in the Dashboard, the server and the database, and an owner switch.
+One migration (schema 163), release88 `3b8cdd9557903edc`, commit `773b9cd`; both verifies passed (10:39 UTC). E427
+stopped before any change. Screens: code and setup steps on the staff login, Sign-in security, Team switch and reset.
+Contract: `docs/staff-two-step.md` (app repo). Left from STAFF-LOGIN-01: an own staff login address and branding.

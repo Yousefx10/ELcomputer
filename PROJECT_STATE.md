@@ -9,10 +9,67 @@ website/database/provider access, import, deployment or push occurred.
 
 Earlier current-v3 exports have different plaintext digests and cannot replace
 the approved primary by filename/count alone. Catalog, core history and selected
-family imports remain consumed. E426 is the latest release: the Dashboard dark mode pass (DASH-DARK-01), live as release86 484fd6c53908d99d (app only, schema 162). Before it, E425 (Arabic for 1,253 server and database messages; release85 434edfa36c1de012). Before it, E424 (DASH-R7F top-bar search, products grid, Documents storage, images in Pages and Help, standalone login page, plain errors; release84 9f7e12ee215d739b). Before it, E423 (the customer routes fix on /api/admin-customers; release83 b43be739c852327a). Before it, E422 (DASH-R7E customer rankings, one customer page, abandoned carts, staff notes, one inbox; release82 6b9360355b9e4ad6, one migration, schema 162). Before it, E421 (DASH-R7D order History, orders export, customer delete check, Returns and claims on the kit; release81 5f5dd7fd92b64836, schema 161). Before it, E420 (product bundles, release80 90babf158301b480, schema 160). Before it, E419 (PDC booking recovery and the delivered SMS/email, release79 04d423144d6d8659, schema 159). Before it, E418 (Edit orders -> Delivered, release78 ff1f2476ba6ad41b, schema 157). Before it, E417 (the one-page product editor, release77 655cb98159cf8328). Before it, E416 (the Google button's dark-mode fix, release76 c2a271c8f5c008f0). Before it, E415 (Google's own sign-in button on the login page, GOOGLE-BUTTON-01; on since 19 Nov 14:40 UTC, Google now names elcomputer.net; release75 30500193bb702bdb). Before it, E414 (order cancel, release74 03177fdbf9e6de8a, schema 156). Next: the owner's choice (RESET-COVERAGE-01 or an item from the 23 Nov review). The wallet switch must now point at the current release and check schema 162. Before it, E413 (email templates, Supabase email hook, Google sign-in switch; release73 eb04b8939f536ec8, schema 155), E412 (bill logo, release72 110af678bd4a95e2), E411 (Settings pages redesign, release71 fe19492976b6d80f), E410 (Daftra stock refresh keeps an unknown cost empty; release70 7577f4da61249bbe, schema 154), E409 (Daftra jobs that need a person, shared Daftra products; release69 c01bc876e6ddfddd, schema 153), E408 (Payments rebuilt around open cases and the alerts bell, release68 b2e67e3585bb44ce, schema 153), E407 (store name in the menu, release67 5d9cd84582b451a7), E406 (menu, Settings menu, Quick Setup; release66 9f7526e3145e50a1), E405 (Meta Purchase for cash orders when placed, Sales report breakdown; release65 20b74d959d8fe18b, schema 152), E404 (customer account changes need users.manage, release64 323a3854a7d59f91, app only), E403 (Edit orders courier panel and the "no booking at PDC" release as release63 5ac5d29991c7e7a4, schema 150; TESTproduct2026 deleted; the 23 Oct test order completed), E402 (item tracking and the Hot offers look as release62 d556a53daca1bfac, schema 149), E401 (Meta tracking as release61 dda84e69ed01604a), E400 (Import / Export as release60 647ed8a54ca140c4), E399 (Paymob mobile wallets live as release59 9c2eff838f163fc9, schema 148; wallets closed again after Paymob refused the in_store UIG 5904481; waiting for an online UIG integration) and E398 (wallet with card and Apple Pay, coverage setting, old-password fix, full-delivery governorates, Daftra button route, green Hot offers live as release58 5827bfd63032aab4, schema 148). E397 put 513 old customers on the new site with 13 wallets (1,069 EGP); E396 was the plan. Start with docs/HANDOFF_2026-11-09.md;
+family imports remain consumed. E428 is the latest release: two-step sign-in for staff (STAFF-LOGIN-01), live as release88 3b8cdd9557903edc (one migration, schema 163); E427 was the same release, stopped before any change. Before it, E426 (the Dashboard dark mode pass; release86 484fd6c53908d99d, app only). Before it, E425 (Arabic for 1,253 server and database messages; release85 434edfa36c1de012). Before it, E424 (DASH-R7F top-bar search, products grid, Documents storage, images in Pages and Help, standalone login page, plain errors; release84 9f7e12ee215d739b). Before it, E423 (the customer routes fix on /api/admin-customers; release83 b43be739c852327a). Before it, E422 (DASH-R7E customer rankings, one customer page, abandoned carts, staff notes, one inbox; release82 6b9360355b9e4ad6, one migration, schema 162). Before it, E421 (DASH-R7D order History, orders export, customer delete check, Returns and claims on the kit; release81 5f5dd7fd92b64836, schema 161). Before it, E420 (product bundles, release80 90babf158301b480, schema 160). Before it, E419 (PDC booking recovery and the delivered SMS/email, release79 04d423144d6d8659, schema 159). Before it, E418 (Edit orders -> Delivered, release78 ff1f2476ba6ad41b, schema 157). Before it, E417 (the one-page product editor, release77 655cb98159cf8328). Before it, E416 (the Google button's dark-mode fix, release76 c2a271c8f5c008f0). Before it, E415 (Google's own sign-in button on the login page, GOOGLE-BUTTON-01; on since 19 Nov 14:40 UTC, Google now names elcomputer.net; release75 30500193bb702bdb). Before it, E414 (order cancel, release74 03177fdbf9e6de8a, schema 156). Next: the owner's choice (RESET-COVERAGE-01 or an item from the 23 Nov review). The wallet switch must now point at the current release and check schema 162. Before it, E413 (email templates, Supabase email hook, Google sign-in switch; release73 eb04b8939f536ec8, schema 155), E412 (bill logo, release72 110af678bd4a95e2), E411 (Settings pages redesign, release71 fe19492976b6d80f), E410 (Daftra stock refresh keeps an unknown cost empty; release70 7577f4da61249bbe, schema 154), E409 (Daftra jobs that need a person, shared Daftra products; release69 c01bc876e6ddfddd, schema 153), E408 (Payments rebuilt around open cases and the alerts bell, release68 b2e67e3585bb44ce, schema 153), E407 (store name in the menu, release67 5d9cd84582b451a7), E406 (menu, Settings menu, Quick Setup; release66 9f7526e3145e50a1), E405 (Meta Purchase for cash orders when placed, Sales report breakdown; release65 20b74d959d8fe18b, schema 152), E404 (customer account changes need users.manage, release64 323a3854a7d59f91, app only), E403 (Edit orders courier panel and the "no booking at PDC" release as release63 5ac5d29991c7e7a4, schema 150; TESTproduct2026 deleted; the 23 Oct test order completed), E402 (item tracking and the Hot offers look as release62 d556a53daca1bfac, schema 149), E401 (Meta tracking as release61 dda84e69ed01604a), E400 (Import / Export as release60 647ed8a54ca140c4), E399 (Paymob mobile wallets live as release59 9c2eff838f163fc9, schema 148; wallets closed again after Paymob refused the in_store UIG 5904481; waiting for an online UIG integration) and E398 (wallet with card and Apple Pay, coverage setting, old-password fix, full-delivery governorates, Daftra button route, green Hot offers live as release58 5827bfd63032aab4, schema 148). E397 put 513 old customers on the new site with 13 wallets (1,069 EGP); E396 was the plan. Start with docs/HANDOFF_2026-11-09.md;
 the earlier general Claude guide now points to it. Existing text/work is preserved.
 Next: Claude selects the requested missing content and performs a bounded offline
 projection before proposing any new, separately approved production delta.
+
+# E428 — STAFF TWO-STEP SIGN-IN, LIVE as release88 3b8cdd9557903edc (one migration, schema 163) — 23 November 2026
+
+Owner: "Staff two-step sign-in" (the choice after E426), then the depth and scope choices below, "Commit and build",
+and, after E427 stopped, "Apply release88".
+
+**Owner choices.** Enforce the second step in the Dashboard, the server and the database. Anyone can turn it on for
+themselves; the owner can require it for all staff.
+
+**Change.** Commit `773b9cd` (titled E427, the first attempt; branch `staff-mfa` from `20ccafc`; `product-modern`
+fast-forwarded). Not pushed.
+- STAFF-LOGIN-01 (first part): staff use an authenticator app (Supabase Auth TOTP). A staff session counts when it is
+  two-step (`aal2`), or when the account has no verified factor and the store does not require one. Customers are
+  never affected.
+- Migration `20261126100000_staff_two_step`: `private.staff_sign_in_policy` (off), `public.staff_session_ok()`, the
+  rule in `has_admin_permission`, `is_active_admin`, `is_owner` and `chat_can_receive_topic`, and
+  `public.staff_request_gate()`. The last is set as `pgrst.db_pre_request` on `authenticator`. Server-only
+  `staff_two_step_state` and `staff_two_step_set_required`.
+- Server: `requireAdminRequest` applies the same rule. New routes: `GET /api/admin-security/state`, `PUT
+  /api/admin-users/two-step-policy` (owner, signed in with two steps) and `DELETE /api/admin-users/:id/two-step` (Users
+  manage, staff edit rules).
+- Screens: a code or setup step on the staff login, Sign-in security in the account menu, and the Team switch, tag and
+  reset. Customer login sends a staff account that still needs its code to the staff login. Contract:
+  `docs/staff-two-step.md` in the app repository.
+
+**E427 (stopped, no change).** release87 (same commit) stopped in its pre-commit check: my check queried a column
+alias `on`, a reserved word. The migration transaction rolled back. Read-only checks afterwards: schema 162, no
+pre-request setting, `current` still release86. The packet is consumed. Its staged files stay unused on the server
+(`releases/e9d30fab57b7f9a2`, `/var/lib/storefront-e427`). New step for migration releases:
+`release-tools/rehearse-e428.mjs` replays the migration and the operator's fingerprints and checks locally before
+apply.
+
+**Evidence.** Local tests:
+- `staff-two-step-native` 7/7, including a real PostgREST run: staff without the code get 403; anonymous, customers and
+  the server key pass.
+- `staff-two-step-routes` 5/5; `staff-two-step-browser` 28/28 in EN/AR, light/dark, 390/1440.
+- Team and R7F browser tests pass. The regression set (39 files) has the same 36 failures as the live commit.
+
+Release: `COMPILED_RETAINED_ARTIFACT_PASS` (17244 assets, 19 API checks); rehearsal PASS; preflight 10:25:58 UTC;
+`E428_INSTALLED` 10:28:26 (one restart, pause 5.5 s, no provider calls); verify `E428_AWAITING_NATURAL_MON` 10:28:45
+(`MIGRATED_SCHEMA163`), `E428_INSTALLED_NATURAL_MON_PASS` 10:39:18.
+
+Live checks:
+- An anonymous Data API call with `X-Staff-Gate-Probe: 1` returns 200 and `X-Staff-Gate: on`. Without the header
+  it returns no extra header. Anonymous storefront reads answer 200.
+- Read-only database check: schema 163; `authenticator` keeps its Supabase settings plus `pgrst.db_pre_request`;
+  0 verified factors; one active staff account.
+- The new routes answer 401 unsigned.
+
+Not checked signed in yet: an owner sign-in, adding an authenticator and the code step.
+
+**Rollback.** App: point `current` at release86 `484fd6c53908d99d` and restart. Database: `alter role authenticator
+reset pgrst.db_pre_request; notify pgrst, 'reload config';`, then restore the four staff checks
+(`docs/staff-two-step.md`). Owner's next step: add an authenticator in Sign-in security, then decide on the Team switch.
+**Next:** the owner's choice (RESET-COVERAGE-01 or another review item). The next app-only release lifts the
+`make-release85.py` pattern to schema 163 (predecessor `3b8cdd9557903edc`, base `773b9cd`). The next migration
+release copies `make-release88.py` and runs the rehearsal first.
 
 # E426 — DASHBOARD DARK MODE PASS, LIVE as release86 484fd6c53908d99d (app only, schema 162) — 23 November 2026
 
@@ -63,8 +120,7 @@ owner's choice (RESET-COVERAGE-01 or a review item below). Next app-only release
   migration `20261126100000_staff_two_step` (schema 163) with a Data API pre-request check
   (`pgrst.db_pre_request`), the rule in the shared staff checks, server checks, a code or setup step on the staff
   login, Sign-in security, and the Team switch and reset. Contract: `docs/staff-two-step.md` (app repo).
-  Local evidence: native and real-PostgREST tests pass; the regression set matches the live commit. Not
-  committed or released; the migration release waits for the owner's approval.
+  Released as E428 (release88), after E427 stopped before any change; see the E428 entry.
 
 # E425 — ARABIC SERVER MESSAGES, LIVE as release85 434edfa36c1de012 (app only, schema 162) — 22 November 2026
 
