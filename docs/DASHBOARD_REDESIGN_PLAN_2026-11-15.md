@@ -4,7 +4,7 @@ The owner asked for a complete redesign of the Dashboard: look, UX, logic and mi
 This plan checks what the first plan ([DASHBOARD_REFRESH_PLAN_2026-11-09.md](DASHBOARD_REFRESH_PLAN_2026-11-09.md))
 delivered, lists what is left, and proposes the next releases. Each release needs the owner's OK.
 
-Live now: release88 `3b8cdd9557903edc`, commit `773b9cd`, schema 163 (E428 staff two-step sign-in; E426 dark mode pass; E425 Arabic server messages; E424 DASH-R7F; E423 customer routes fix; E422 DASH-R7E; E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
+Live now: release89 `f087508c80248dfe`, commit `76eedf8`, schema 163 (E429 page heads and cards; E428 staff two-step sign-in; E426 dark mode pass; E425 Arabic server messages; E424 DASH-R7F; E423 customer routes fix; E422 DASH-R7E; E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
 "Check with Paymob" waits for a legacy Paymob API key on the server.
 
 ## 1. What is done (live)
@@ -360,3 +360,12 @@ Owner: "Staff two-step sign-in", with enforcement in the Dashboard, the server a
 One migration (schema 163), release88 `3b8cdd9557903edc`, commit `773b9cd`; both verifies passed (10:39 UTC). E427
 stopped before any change. Screens: code and setup steps on the staff login, Sign-in security, Team switch and reset.
 Contract: `docs/staff-two-step.md` (app repo). Left from STAFF-LOGIN-01: an own staff login address and branding.
+
+## 14. DASH-R7G page heads and cards: live 23 November as E429
+
+Owner: "Page headers first", then "Commit and build". App only (schema 163), release89 `f087508c80248dfe`, commit `76eedf8`;
+both verifies passed (18:17 UTC). The old page intro and section tabs drew nothing in the Dashboard layout. The
+group B list pages now start with a kit panel head (title, count, tabs, search, main action). Older cards became kit
+panels. Contract: `docs/dashboard-r7g.md` (app repo). Group B in the ledger now matches group A's look. Left:
+DASH-BUTTON-01 (dialogs and pickers), DASH-CONFIRM-01, DASH-NOTICE-01, DASH-TABLES-01, DASH-PAGING-01, the group C
+dialogs and AUTH-BRAND-01.
