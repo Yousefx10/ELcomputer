@@ -4,7 +4,7 @@ The owner asked for a complete redesign of the Dashboard: look, UX, logic and mi
 This plan checks what the first plan ([DASHBOARD_REFRESH_PLAN_2026-11-09.md](DASHBOARD_REFRESH_PLAN_2026-11-09.md))
 delivered, lists what is left, and proposes the next releases. Each release needs the owner's OK.
 
-Live now: release89 `f087508c80248dfe`, commit `76eedf8`, schema 163 (E429 page heads and cards; E428 staff two-step sign-in; E426 dark mode pass; E425 Arabic server messages; E424 DASH-R7F; E423 customer routes fix; E422 DASH-R7E; E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
+Live now: release90 `539bd51ba36f9631`, commit `9c22988`, schema 163 (E430 kit confirm dialog and dialog buttons; E429 page heads and cards; E428 staff two-step sign-in; E426 dark mode pass; E425 Arabic server messages; E424 DASH-R7F; E423 customer routes fix; E422 DASH-R7E; E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
 "Check with Paymob" waits for a legacy Paymob API key on the server.
 
 ## 1. What is done (live)
@@ -369,3 +369,11 @@ group B list pages now start with a kit panel head (title, count, tabs, search, 
 panels. Contract: `docs/dashboard-r7g.md` (app repo). Group B in the ledger now matches group A's look. Left:
 DASH-BUTTON-01 (dialogs and pickers), DASH-CONFIRM-01, DASH-NOTICE-01, DASH-TABLES-01, DASH-PAGING-01, the group C
 dialogs and AUTH-BRAND-01.
+
+## 15. DASH-CONFIRM-01 and DASH-BUTTON-01: live 23 November as E430
+
+Owner: "Dialog buttons and confirms", then "Commit and build". App only (schema 163), release90 `539bd51ba36f9631`, commit
+`9c22988`; both verifies passed (21:36 UTC). All 44 browser confirm boxes use one kit dialog
+(`DashboardConfirmHost`, `askDashboardConfirm`). Dialog buttons use the kit primary; the camera station keeps its
+blue. Contract: `docs/dashboard-dialogs.md` (app repo). Left: DASH-NOTICE-01, DASH-TABLES-01, DASH-PAGING-01 and
+AUTH-BRAND-01.
