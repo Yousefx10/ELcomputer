@@ -4,7 +4,7 @@ The owner asked for a complete redesign of the Dashboard: look, UX, logic and mi
 This plan checks what the first plan ([DASHBOARD_REFRESH_PLAN_2026-11-09.md](DASHBOARD_REFRESH_PLAN_2026-11-09.md))
 delivered, lists what is left, and proposes the next releases. Each release needs the owner's OK.
 
-Live now: release91 `d37d6cd38d4d85ef`, commit `03e97ed`, schema 163 (E431 tables on phones; E430 kit confirm dialog and dialog buttons; E429 page heads and cards; E428 staff two-step sign-in; E426 dark mode pass; E425 Arabic server messages; E424 DASH-R7F; E423 customer routes fix; E422 DASH-R7E; E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
+Live now: release92 `77c07ab00ac1f353`, commit `7b487f6`, schema 163 (E432 one Dashboard notice; E431 tables on phones; E430 kit confirm dialog and dialog buttons; E429 page heads and cards; E428 staff two-step sign-in; E426 dark mode pass; E425 Arabic server messages; E424 DASH-R7F; E423 customer routes fix; E422 DASH-R7E; E421 DASH-R7D; E420 Products > Bundles; E417 the one-page product editor, DASH-R7C). DASH-R7B (Settings pages) is live as E411. The owner put sign-in switches, email templates and order cancellation (E412 entry) before DASH-R7C. DASH-R7A (Payments and alerts, option A) is live as E408;
 "Check with Paymob" waits for a legacy Paymob API key on the server.
 
 ## 1. What is done (live)
@@ -383,4 +383,11 @@ AUTH-BRAND-01.
 Owner: "Start Tables on phones, Once finish, deploy them". App only (schema 163), release91 `d37d6cd38d4d85ef`, commit
 `03e97ed`; both verifies passed (09:29 UTC). Nine wide tables show one card per row up to 640 px
 (`kit-table-stack`, `v-stack-table`). Contract: `docs/dashboard-tables.md` (app repo). Left: DASH-NOTICE-01,
+DASH-PAGING-01 and AUTH-BRAND-01.
+
+## 17. DASH-NOTICE-01 one notice for finished actions: live 26 November as E432
+
+Owner: "Saved message", then "Commit and build". App only (schema 163), release92 `77c07ab00ac1f353`, commit `7b487f6`; both
+verifies passed (08:45:23 UTC). Saves and sends on 15 screens show one short notice (`notifyDashboard`,
+`DashboardNoticeHost`); errors and save bars stay in place. Contract: `docs/dashboard-notices.md` (app repo). Left:
 DASH-PAGING-01 and AUTH-BRAND-01.

@@ -1,6 +1,6 @@
 # Session handoff — 21 November 2026
 
-Read this first in a new conversation. It covers the sessions of 15–23 November 2026 (E411 to E431) and
+Read this first in a new conversation. It covers the sessions of 15–26 November 2026 (E411 to E432) and
 everything still open. Older history stays in [the main handoff](HANDOFF_2026-11-09.md), the
 [master roadmap](ELCOMPUTER_MASTER_ROADMAP.md), `PROJECT_STATE.md` and `CODEX_HANDOFF.md`.
 
@@ -11,10 +11,10 @@ This repository is **public**. Server access, keys and other private details are
 
 | Item | Value |
 |---|---|
-| App release | `d37d6cd38d4d85ef` (release91, E431), installed 24 Nov 09:18 UTC |
-| Source | `03e97ed` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
+| App release | `77c07ab00ac1f353` (release92, E432), installed 26 Nov 08:35 UTC |
+| Source | `7b487f6` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
 | Database schema | 163, latest migration `20261126100000_staff_two_step` (E428) |
-| Rollback | point `current` at release90 `539bd51ba36f9631` and restart (database stays at 163); E428's database steps are in `docs/staff-two-step.md` (app repo) |
+| Rollback | point `current` at release91 `d37d6cd38d4d85ef` and restart (database stays at 163); E428's database steps are in `docs/staff-two-step.md` (app repo) |
 | Docs branch | `claude/handoffs-20261108` in this checkout (local, not pushed) |
 | Server drop-ins added this session | `zz-shutdown.conf` (`NITRO_SHUTDOWN_TIMEOUT=5000`), `zz-google-signin.conf` (Google client ID) |
 | Monitor | WARNING with the usual payment-verification exceptions; no critical alerts |
@@ -38,6 +38,7 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 | E421 | release81 `5f5dd7fd92b64836` (schema 161) | DASH-R7D: order History, orders export, customer delete check, Returns and claims on the kit |
 | E422 | release82 `6b9360355b9e4ad6` (schema 162) | DASH-R7E: Customers rankings, customer page, notes, abandoned carts, Inbox (proxy fix in E423) |
 | E423 | release83 `b43be739c852327a` | Customer routes fix: customer page, notes, carts and Disable/Delete on `/api/admin-customers` |
+| E432 | release92 `77c07ab00ac1f353` | One Dashboard notice for finished actions (DASH-NOTICE-01) |
 | E431 | release91 `d37d6cd38d4d85ef` | Dashboard tables on phones (DASH-TABLES-01) |
 | E430 | release90 `539bd51ba36f9631` | Kit confirm dialog and dialog buttons (DASH-CONFIRM-01, DASH-BUTTON-01) |
 | E429 | release89 `f087508c80248dfe` | DASH-R7G: page heads and cards on the kit |
@@ -87,7 +88,7 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 6. For cancelled orders, cancel the AWB on PDC's site.
 7. The owner's "normal tests" of E413, E414 and a real Google sign-in (E415/E416); signed in, open a customer page,
    add a note and open Abandoned carts (E423); try the top-bar search, the Products grid, Documents storage and an
-   image in a page (E424); in Arabic, check that a Dashboard error shows Arabic (E425); switch the Dashboard to dark mode (E426); add an authenticator in Sign-in security, sign in again with the code, then decide on Team > Require two-step sign-in (E428); look over Products, Orders, Catalog, CRM, Support and Live chat (E429); try a delete and an order cancel question (E430); open Email, SMS, shipping tariffs and the media library on a phone (E431).
+   image in a page (E424); in Arabic, check that a Dashboard error shows Arabic (E425); switch the Dashboard to dark mode (E426); add an authenticator in Sign-in security, sign in again with the code, then decide on Team > Require two-step sign-in (E428); look over Products, Orders, Catalog, CRM, Support and Live chat (E429); try a delete and an order cancel question (E430); open Email, SMS, shipping tariffs and the media library on a phone (E431); save something and see the notice (E432).
 8. Optional: Google brand verification, so Google shows the store name and logo.
 9. Older, still open: Paymob mobile wallets wait for an online UIG integration ID; Apple Pay needs the
    Apple merchant setup (see memory notes and the roadmap).
