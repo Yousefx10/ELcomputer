@@ -1,6 +1,6 @@
 # Session handoff — 21 November 2026
 
-Read this first in a new conversation. It covers the sessions of 15–26 November 2026 (E411 to E433) and
+Read this first in a new conversation. It covers the sessions of 15–26 November 2026 (E411 to E434) and
 everything still open. Older history stays in [the main handoff](HANDOFF_2026-11-09.md), the
 [master roadmap](ELCOMPUTER_MASTER_ROADMAP.md), `PROJECT_STATE.md` and `CODEX_HANDOFF.md`.
 
@@ -11,10 +11,10 @@ This repository is **public**. Server access, keys and other private details are
 
 | Item | Value |
 |---|---|
-| App release | `bf9f4b4e56305c39` (release93, E433), installed 26 Nov 09:34 UTC |
-| Source | `60ecbd2` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
+| App release | `027dabd7f5fad28c` (release94, E434), installed 26 Nov 11:06 UTC |
+| Source | `3108195` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
 | Database schema | 163, latest migration `20261126100000_staff_two_step` (E428) |
-| Rollback | point `current` at release92 `77c07ab00ac1f353` and restart (database stays at 163); E428's database steps are in `docs/staff-two-step.md` (app repo) |
+| Rollback | point `current` at release93 `bf9f4b4e56305c39` and restart (database stays at 163); E428's database steps are in `docs/staff-two-step.md` (app repo) |
 | Docs branch | `claude/handoffs-20261108` in this checkout (local, not pushed) |
 | Server drop-ins added this session | `zz-shutdown.conf` (`NITRO_SHUTDOWN_TIMEOUT=5000`), `zz-google-signin.conf` (Google client ID) |
 | Monitor | WARNING with the usual payment-verification exceptions; no critical alerts |
@@ -38,6 +38,7 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 | E421 | release81 `5f5dd7fd92b64836` (schema 161) | DASH-R7D: order History, orders export, customer delete check, Returns and claims on the kit |
 | E422 | release82 `6b9360355b9e4ad6` (schema 162) | DASH-R7E: Customers rankings, customer page, notes, abandoned carts, Inbox (proxy fix in E423) |
 | E423 | release83 `b43be739c852327a` | Customer routes fix: customer page, notes, carts and Disable/Delete on `/api/admin-customers` |
+| E434 | release94 `027dabd7f5fad28c` | Left/right rename fixes: review message, footer text mapping, media preview (TEXT-RTL-01) |
 | E433 | release93 `bf9f4b4e56305c39` | One pager for Dashboard lists (DASH-PAGING-01) |
 | E432 | release92 `77c07ab00ac1f353` | One Dashboard notice for finished actions (DASH-NOTICE-01) |
 | E431 | release91 `d37d6cd38d4d85ef` | Dashboard tables on phones (DASH-TABLES-01) |
@@ -89,12 +90,24 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 6. For cancelled orders, cancel the AWB on PDC's site.
 7. The owner's "normal tests" of E413, E414 and a real Google sign-in (E415/E416); signed in, open a customer page,
    add a note and open Abandoned carts (E423); try the top-bar search, the Products grid, Documents storage and an
-   image in a page (E424); in Arabic, check that a Dashboard error shows Arabic (E425); switch the Dashboard to dark mode (E426); add an authenticator in Sign-in security, sign in again with the code, then decide on Team > Require two-step sign-in (E428); look over Products, Orders, Catalog, CRM, Support and Live chat (E429); try a delete and an order cancel question (E430); open Email, SMS, shipping tariffs and the media library on a phone (E431); save something and see the notice (E432); page through Orders and CRM tickets (E433).
+   image in a page (E424); in Arabic, check that a Dashboard error shows Arabic (E425); switch the Dashboard to dark mode (E426); add an authenticator in Sign-in security, sign in again with the code, then decide on Team > Require two-step sign-in (E428); look over Products, Orders, Catalog, CRM, Support and Live chat (E429); try a delete and an order cancel question (E430); open Email, SMS, shipping tariffs and the media library on a phone (E431); save something and see the notice (E432); page through Orders and CRM tickets (E433); in Arabic, open a product's reviews; click beside a media preview to close it (E434).
 8. Optional: Google brand verification, so Google shows the store name and logo.
 9. Older, still open: Paymob mobile wallets wait for an online UIG integration ID; Apple Pay needs the
    Apple merchant setup (see memory notes and the roadmap).
 
 ## 4. Next development
+
+**Now (26 Nov, after E434).** The owner plans the next fixes in a new conversation. Open items by ID (details in the
+roadmap's 23 Nov review list):
+- AUTH-BRAND-01: the login page and cart hard-code the store name; use the store name, the brand colour on submit,
+  a one-line returning-customer note and a terms line at signup.
+- STAFF-LOGIN-01, the rest: an own address for the staff login, with its own image and welcome line.
+- RESET-COVERAGE-01: system reset must cover the newer tables and functions (item 4 below).
+- PDC-UNCERTAIN-01 follow-up and DAFTRA-PDF-01 (items 3 and 5 below).
+- The owner's signed-in checks of E423–E434 (section 3, item 7).
+
+Done this week: E428 staff two-step, E429 page heads, E430 kit confirm dialog, E431 tables on phones, E432 one notice,
+E433 one pager, E434 rename fixes. The older numbered notes below are kept for history.
 
 1. **DASH-R7C Product editor** — done as E417 (release77). The owner checks the live editor (Edit, Add, Scan item).
 2. DASH-R7E done as E422 and E423; DASH-R7F done as E424 (release84); DASH-ERRORS-AR-01 done as E425 (release85, 1,253 messages); DASH-DARK-01 done as E426 (release86). The 23 Nov review items (DASH-R7G, DASH-CONFIRM-01, AUTH-BRAND-01, STAFF-LOGIN-01 and others) are in the roadmap's E426 entry. Next app-only release copies `make-release86.py`.
@@ -115,6 +128,13 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 10. Bundles: done in E420. The owner creates the first bundles; Paymob email drafted (wallets, valU, Pixel card and Apple Pay).
 
 ## 5. How releases work
+
+**Latest pattern (26 Nov).** App-only: copy `release-tools/make-release94.py` and `build-release94.sh` as release95
+(predecessor `027dabd7f5fad28c`, base `3108195`, previous artifact `release94/artifact`, schema 163); then
+`build-release95.sh <commit>`, `qualify.mjs run first`, and `operator.mjs prepare`, `check`,
+`approve '<owner words>'`, `apply` (once), `verify` twice. Migration releases copy `make-release88.py` and run
+`release-tools/rehearse-e428.mjs <releaseNN/operator.mjs>` from an app worktree first. Local checks:
+`release-tools/dev/` (build, the 54-file regression set and its baseline). The steps below are the older history.
 
 App code: `../product-modern-20261107/source`. Work in a worktree branch (for example `work-dash-r7d`, now on
 branch `dash-r7d-orders` at `017ffd4`); start new work from `product-modern`.
