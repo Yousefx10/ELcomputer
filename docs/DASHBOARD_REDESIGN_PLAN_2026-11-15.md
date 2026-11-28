@@ -397,3 +397,10 @@ DASH-PAGING-01 and AUTH-BRAND-01.
 Owner: "Start Paging, once you finish it then build & deploy". App only (schema 163), release93 `bf9f4b4e56305c39`, commit
 `60ecbd2`; both verifies passed (09:41:58 UTC). Every Dashboard list (24 pagers) uses `DashboardPager`; the
 broken CRM pager is gone. Contract: `docs/dashboard-paging.md` (app repo). Left: AUTH-BRAND-01.
+
+## 19. Next: the DASH-R8 plan (28 November)
+
+The owner asked for a stable Dashboard with no AI captions that works under any brand and market. The plan is in
+[DASHBOARD_R8_PLAN_2026-11-28.md](DASHBOARD_R8_PLAN_2026-11-28.md): R8-1 stability, R8-2 reset coverage and store time
+zone, R8-3 brand, MARKET-01a–c, R8-4 copy, R8-5 navigation, R8-6 to R8-9 screens. AUTH-BRAND-01 is part of R8-3 and
+RESET-COVERAGE-01 part of R8-2. R8-1 (stability fixes) is live as E435, release95 `b42d7541092c146b` (28 Nov).
