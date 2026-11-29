@@ -1,6 +1,6 @@
 # Session handoff — 21 November 2026
 
-Read this first in a new conversation. It covers the sessions of 15–26 November 2026 (E411 to E435) and
+Read this first in a new conversation. It covers the sessions of 15–26 November 2026 (E411 to E436) and
 everything still open. The next work is the DASH-R8 plan (28 Nov, section 4). Older history stays in [the main handoff](HANDOFF_2026-11-09.md), the
 [master roadmap](ELCOMPUTER_MASTER_ROADMAP.md), `PROJECT_STATE.md` and `CODEX_HANDOFF.md`.
 
@@ -11,10 +11,10 @@ This repository is **public**. Server access, keys and other private details are
 
 | Item | Value |
 |---|---|
-| App release | `b42d7541092c146b` (release95, E435), installed 28 Nov 19:56 UTC |
-| Source | `312403f` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
-| Database schema | 163, latest migration `20261126100000_staff_two_step` (E428) |
-| Rollback | point `current` at release94 `027dabd7f5fad28c` and restart (database stays at 163); E428's database steps are in `docs/staff-two-step.md` (app repo) |
+| App release | `8f14bd3d9d2a7fcc` (release96, E436), installed 29 Nov 10:02 UTC |
+| Source | `00855bf` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
+| Database schema | 164, latest migration `20261129100000_reset_coverage_store_timezone` (E436) |
+| Rollback | point `current` at release95 `b42d7541092c146b` and restart (database can stay at 164) (database stays at 163); E428's database steps are in `docs/staff-two-step.md` (app repo) |
 | Docs branch | `claude/handoffs-20261108` in this checkout (local, not pushed) |
 | Server drop-ins added this session | `zz-shutdown.conf` (`NITRO_SHUTDOWN_TIMEOUT=5000`), `zz-google-signin.conf` (Google client ID) |
 | Monitor | WARNING with the usual payment-verification exceptions; no critical alerts |
@@ -38,6 +38,7 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 | E421 | release81 `5f5dd7fd92b64836` (schema 161) | DASH-R7D: order History, orders export, customer delete check, Returns and claims on the kit |
 | E422 | release82 `6b9360355b9e4ad6` (schema 162) | DASH-R7E: Customers rankings, customer page, notes, abandoned carts, Inbox (proxy fix in E423) |
 | E423 | release83 `b43be739c852327a` | Customer routes fix: customer page, notes, carts and Disable/Delete on `/api/admin-customers` |
+| E436 | release96 `8f14bd3d9d2a7fcc` (schema 164) | System reset knows every table, Full works again; one store time zone (DASH-R8-2) |
 | E435 | release95 `b42d7541092c146b` | Dashboard stability fixes: wallet amounts, lists, staff sign-in, menu permissions, coupons (DASH-R8-1) |
 | E434 | release94 `027dabd7f5fad28c` | Left/right rename fixes: review message, footer text mapping, media preview (TEXT-RTL-01) |
 | E433 | release93 `bf9f4b4e56305c39` | One pager for Dashboard lists (DASH-PAGING-01) |
@@ -91,7 +92,7 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 6. For cancelled orders, cancel the AWB on PDC's site.
 7. The owner's "normal tests" of E413, E414 and a real Google sign-in (E415/E416); signed in, open a customer page,
    add a note and open Abandoned carts (E423); try the top-bar search, the Products grid, Documents storage and an
-   image in a page (E424); in Arabic, check that a Dashboard error shows Arabic (E425); switch the Dashboard to dark mode (E426); add an authenticator in Sign-in security, sign in again with the code, then decide on Team > Require two-step sign-in (E428); look over Products, Orders, Catalog, CRM, Support and Live chat (E429); try a delete and an order cancel question (E430); open Email, SMS, shipping tariffs and the media library on a phone (E431); save something and see the notice (E432); page through Orders and CRM tickets (E433); in Arabic, open a product's reviews; click beside a media preview to close it (E434); signed out, open a deep Dashboard link and check that sign-in returns to it, and save a coupon with a usage limit (E435).
+   image in a page (E424); in Arabic, check that a Dashboard error shows Arabic (E425); switch the Dashboard to dark mode (E426); add an authenticator in Sign-in security, sign in again with the code, then decide on Team > Require two-step sign-in (E428); look over Products, Orders, Catalog, CRM, Support and Live chat (E429); try a delete and an order cancel question (E430); open Email, SMS, shipping tariffs and the media library on a phone (E431); save something and see the notice (E432); page through Orders and CRM tickets (E433); in Arabic, open a product's reviews; click beside a media preview to close it (E434); signed out, open a deep Dashboard link and check that sign-in returns to it, and save a coupon with a usage limit (E435); check Settings > Store details shows Time zone Africa/Cairo and that Home's today count matches Orders (E436).
 8. Optional: Google brand verification, so Google shows the store name and logo.
 9. Older, still open: Paymob mobile wallets wait for an online UIG integration ID; Apple Pay needs the
    Apple merchant setup (see memory notes and the roadmap).
@@ -101,13 +102,19 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 **Now (28 Nov): the DASH-R8 plan.** [DASHBOARD_R8_PLAN_2026-11-28.md](DASHBOARD_R8_PLAN_2026-11-28.md) sets the order
 the owner approved: R8-1 stability fixes, R8-2 reset coverage and one store time zone, R8-3 brand (includes
 AUTH-BRAND-01), MARKET-01a–c (currency, phones, regions, provider region, new-store setup), R8-4 copy, R8-5 navigation
-(side menu only), then R8-6 to R8-9 screens. Each release needs the owner's words. R8-1 is live as E435. Next: R8-2.
+(side menu only), then R8-6 to R8-9 screens. Each release needs the owner's words. R8-1 is live as E435 and R8-2 as E436. Next: R8-3.
 
 **R8-1 status (28 Nov): live as E435**, release95 `b42d7541092c146b` (commit `312403f`, app only, schema 163),
 installed 19:56:27 UTC; verifies 19:56:45 and 20:06:55 passed. Local: `dashboard-stability` 14/14; regression set 745 pass /
 20 fail against the live commit's 742 / 23 (no new failures). Contract: `docs/dashboard-stability.md` (app repo).
-Next: R8-2 after the owner's words. Next app-only release copies `make-release95.py` (predecessor `b42d7541092c146b`,
-base `312403f`).
+
+**R8-2 status (29 Nov): live as E436**, release96 `8f14bd3d9d2a7fcc` (commit `00855bf`, one migration, schema 164),
+installed 10:02:58 UTC; verifies 10:03:16 and 10:10:24 passed. The reset knows every table and Full works again; the store
+time zone (Africa/Cairo here) drives Home, Orders, CRM, reports and presets. Regression set 752 pass / 13 fail (eight
+reset tests fixed). Contract: `docs/store-time-and-reset.md` (app repo). Left from R8-2: READ-REGISTRY-01 (the Nginx
+read registry lists 80 of 114 admin GET routes; not used live). Next: R8-3 after the owner's words. Next migration
+release copies `make-release96.py` and `rehearse-e436.mjs`; next app-only release copies `make-release95.py` with
+predecessor `8f14bd3d9d2a7fcc`, base `00855bf`, schema 164.
 
 **Now (26 Nov, after E434).** The owner plans the next fixes in a new conversation. Open items by ID (details in the
 roadmap's 23 Nov review list):

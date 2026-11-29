@@ -109,6 +109,12 @@ base `312403f`).
   tests (`paymob-security`, `public-signup-readiness` harness, `ui-localization` regex).
 
 ### 2. R8-2 Reset coverage and store time zone — one migration, M
+
+**R8-2 status (29 Nov): live as E436**, release96 `8f14bd3d9d2a7fcc` (commit `00855bf`, schema 164); verifies 10:03:16
+and 10:10:24 passed. Done as planned, plus: Full reset works again (it clears SMS rows itself) and refuses first when
+kept rows need another account. The store zone also drives reports and the packing video folder. The read registry
+probe found the live proxy correct; the Nginx registry update is left as READ-REGISTRY-01.
+
 - RESET-COVERAGE-01: register every table added since `20261101221000` in `reset_assert_coverage` and
   `server/utils/systemResetScopes.js`, each in its scope. New test: fails when a migration creates a table the reset
   does not know.
