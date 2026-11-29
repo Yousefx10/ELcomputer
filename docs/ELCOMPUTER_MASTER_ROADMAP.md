@@ -9,10 +9,93 @@ website/database/provider access, import, deployment or push occurred.
 
 Earlier current-v3 exports have different plaintext digests and cannot replace
 the approved primary by filename/count alone. Catalog, core history and selected
-family imports remain consumed. The DASH-R8 plan (28 Nov, docs/DASHBOARD_R8_PLAN_2026-11-28.md) sets the next work: stability, then brand and market, then screens. E436 is the latest release: system reset coverage and one store time zone (DASH-R8-2), live as release96 8f14bd3d9d2a7fcc (one migration, schema 164). Before it, E435 (the Dashboard stability fixes; release95 b42d7541092c146b, app only). Before it, E434 (the left/right rename text and media preview fixes; release94 027dabd7f5fad28c). Before it, E433 (one pager for Dashboard lists; release93 bf9f4b4e56305c39). Before it, E432 (one Dashboard notice for finished actions; release92 77c07ab00ac1f353). Before it, E431 (Dashboard tables on phones; release91 d37d6cd38d4d85ef). Before it, E430 (the kit confirm dialog and dialog buttons; release90 539bd51ba36f9631). Before it, E429 (the Dashboard page heads and cards; release89 f087508c80248dfe). Before it, E428 (two-step sign-in for staff; release88 3b8cdd9557903edc, one migration, schema 163; E427 was the same release, stopped before any change). Before it, E426 (the Dashboard dark mode pass; release86 484fd6c53908d99d, app only). Before it, E425 (Arabic for 1,253 server and database messages; release85 434edfa36c1de012). Before it, E424 (DASH-R7F top-bar search, products grid, Documents storage, images in Pages and Help, standalone login page, plain errors; release84 9f7e12ee215d739b). Before it, E423 (the customer routes fix on /api/admin-customers; release83 b43be739c852327a). Before it, E422 (DASH-R7E customer rankings, one customer page, abandoned carts, staff notes, one inbox; release82 6b9360355b9e4ad6, one migration, schema 162). Before it, E421 (DASH-R7D order History, orders export, customer delete check, Returns and claims on the kit; release81 5f5dd7fd92b64836, schema 161). Before it, E420 (product bundles, release80 90babf158301b480, schema 160). Before it, E419 (PDC booking recovery and the delivered SMS/email, release79 04d423144d6d8659, schema 159). Before it, E418 (Edit orders -> Delivered, release78 ff1f2476ba6ad41b, schema 157). Before it, E417 (the one-page product editor, release77 655cb98159cf8328). Before it, E416 (the Google button's dark-mode fix, release76 c2a271c8f5c008f0). Before it, E415 (Google's own sign-in button on the login page, GOOGLE-BUTTON-01; on since 19 Nov 14:40 UTC, Google now names elcomputer.net; release75 30500193bb702bdb). Before it, E414 (order cancel, release74 03177fdbf9e6de8a, schema 156). Next: the owner's choice (RESET-COVERAGE-01 or an item from the 23 Nov review). The wallet switch must now point at the current release and check schema 162. Before it, E413 (email templates, Supabase email hook, Google sign-in switch; release73 eb04b8939f536ec8, schema 155), E412 (bill logo, release72 110af678bd4a95e2), E411 (Settings pages redesign, release71 fe19492976b6d80f), E410 (Daftra stock refresh keeps an unknown cost empty; release70 7577f4da61249bbe, schema 154), E409 (Daftra jobs that need a person, shared Daftra products; release69 c01bc876e6ddfddd, schema 153), E408 (Payments rebuilt around open cases and the alerts bell, release68 b2e67e3585bb44ce, schema 153), E407 (store name in the menu, release67 5d9cd84582b451a7), E406 (menu, Settings menu, Quick Setup; release66 9f7526e3145e50a1), E405 (Meta Purchase for cash orders when placed, Sales report breakdown; release65 20b74d959d8fe18b, schema 152), E404 (customer account changes need users.manage, release64 323a3854a7d59f91, app only), E403 (Edit orders courier panel and the "no booking at PDC" release as release63 5ac5d29991c7e7a4, schema 150; TESTproduct2026 deleted; the 23 Oct test order completed), E402 (item tracking and the Hot offers look as release62 d556a53daca1bfac, schema 149), E401 (Meta tracking as release61 dda84e69ed01604a), E400 (Import / Export as release60 647ed8a54ca140c4), E399 (Paymob mobile wallets live as release59 9c2eff838f163fc9, schema 148; wallets closed again after Paymob refused the in_store UIG 5904481; waiting for an online UIG integration) and E398 (wallet with card and Apple Pay, coverage setting, old-password fix, full-delivery governorates, Daftra button route, green Hot offers live as release58 5827bfd63032aab4, schema 148). E397 put 513 old customers on the new site with 13 wallets (1,069 EGP); E396 was the plan. Start with docs/HANDOFF_2026-11-09.md;
+family imports remain consumed. The DASH-R8 plan (28 Nov, docs/DASHBOARD_R8_PLAN_2026-11-28.md) sets the next work: stability, then brand and market, then screens. E437 is the latest release: the store brand (store name everywhere, brand color, store icon; DASH-R8-3), live as release97 810f8f51438f3b0c (one migration, schema 165). Before it, E436 (system reset coverage and one store time zone; release96 8f14bd3d9d2a7fcc, one migration, schema 164). Before it, E435 (the Dashboard stability fixes; release95 b42d7541092c146b, app only). Before it, E434 (the left/right rename text and media preview fixes; release94 027dabd7f5fad28c). Before it, E433 (one pager for Dashboard lists; release93 bf9f4b4e56305c39). Before it, E432 (one Dashboard notice for finished actions; release92 77c07ab00ac1f353). Before it, E431 (Dashboard tables on phones; release91 d37d6cd38d4d85ef). Before it, E430 (the kit confirm dialog and dialog buttons; release90 539bd51ba36f9631). Before it, E429 (the Dashboard page heads and cards; release89 f087508c80248dfe). Before it, E428 (two-step sign-in for staff; release88 3b8cdd9557903edc, one migration, schema 163; E427 was the same release, stopped before any change). Before it, E426 (the Dashboard dark mode pass; release86 484fd6c53908d99d, app only). Before it, E425 (Arabic for 1,253 server and database messages; release85 434edfa36c1de012). Before it, E424 (DASH-R7F top-bar search, products grid, Documents storage, images in Pages and Help, standalone login page, plain errors; release84 9f7e12ee215d739b). Before it, E423 (the customer routes fix on /api/admin-customers; release83 b43be739c852327a). Before it, E422 (DASH-R7E customer rankings, one customer page, abandoned carts, staff notes, one inbox; release82 6b9360355b9e4ad6, one migration, schema 162). Before it, E421 (DASH-R7D order History, orders export, customer delete check, Returns and claims on the kit; release81 5f5dd7fd92b64836, schema 161). Before it, E420 (product bundles, release80 90babf158301b480, schema 160). Before it, E419 (PDC booking recovery and the delivered SMS/email, release79 04d423144d6d8659, schema 159). Before it, E418 (Edit orders -> Delivered, release78 ff1f2476ba6ad41b, schema 157). Before it, E417 (the one-page product editor, release77 655cb98159cf8328). Before it, E416 (the Google button's dark-mode fix, release76 c2a271c8f5c008f0). Before it, E415 (Google's own sign-in button on the login page, GOOGLE-BUTTON-01; on since 19 Nov 14:40 UTC, Google now names elcomputer.net; release75 30500193bb702bdb). Before it, E414 (order cancel, release74 03177fdbf9e6de8a, schema 156). Next: the owner's choice (RESET-COVERAGE-01 or an item from the 23 Nov review). The wallet switch must now point at the current release and check schema 162. Before it, E413 (email templates, Supabase email hook, Google sign-in switch; release73 eb04b8939f536ec8, schema 155), E412 (bill logo, release72 110af678bd4a95e2), E411 (Settings pages redesign, release71 fe19492976b6d80f), E410 (Daftra stock refresh keeps an unknown cost empty; release70 7577f4da61249bbe, schema 154), E409 (Daftra jobs that need a person, shared Daftra products; release69 c01bc876e6ddfddd, schema 153), E408 (Payments rebuilt around open cases and the alerts bell, release68 b2e67e3585bb44ce, schema 153), E407 (store name in the menu, release67 5d9cd84582b451a7), E406 (menu, Settings menu, Quick Setup; release66 9f7526e3145e50a1), E405 (Meta Purchase for cash orders when placed, Sales report breakdown; release65 20b74d959d8fe18b, schema 152), E404 (customer account changes need users.manage, release64 323a3854a7d59f91, app only), E403 (Edit orders courier panel and the "no booking at PDC" release as release63 5ac5d29991c7e7a4, schema 150; TESTproduct2026 deleted; the 23 Oct test order completed), E402 (item tracking and the Hot offers look as release62 d556a53daca1bfac, schema 149), E401 (Meta tracking as release61 dda84e69ed01604a), E400 (Import / Export as release60 647ed8a54ca140c4), E399 (Paymob mobile wallets live as release59 9c2eff838f163fc9, schema 148; wallets closed again after Paymob refused the in_store UIG 5904481; waiting for an online UIG integration) and E398 (wallet with card and Apple Pay, coverage setting, old-password fix, full-delivery governorates, Daftra button route, green Hot offers live as release58 5827bfd63032aab4, schema 148). E397 put 513 old customers on the new site with 13 wallets (1,069 EGP); E396 was the plan. Start with docs/HANDOFF_2026-11-09.md;
 the earlier general Claude guide now points to it. Existing text/work is preserved.
 Next: Claude selects the requested missing content and performs a bounded offline
 projection before proposing any new, separately approved production delta.
+
+# E437 — STORE BRAND: STORE NAME EVERYWHERE, BRAND COLOR, STORE ICON (DASH-R8-3), LIVE as release97 810f8f51438f3b0c (one migration, schema 165) — 29 November 2026
+
+Owner: "Start R8-3, once finish, deploy."
+
+**Change.** Commit `39a7599` (branch `r8-brand` from `00855bf`; `product-modern` fast-forwarded). Not pushed.
+Migration `20261129200000_store_brand`.
+- AUTH-BRAND-01 and the other leaks: the customer login (kicker, side text, signature, "New to …"), cart, account
+  messages, after-sales states, the return-shipping payer, Daftra notes and the packing sender read
+  `site_settings.site_name`. Emails use the email brand name, else the store name; bills the seller name, else the
+  store name.
+- Brand color (`site_settings.brand_color`, Settings > Store details): drives the brand variables in light and dark
+  mode, the Dashboard accent and the customer sign-in button. White text on it must reach 4.5:1 (app and database).
+  Empty here, so the store looks the same.
+- Store icon (`site_settings.store_icon_url`, a PNG from the media library): browser tab, home-screen icon and
+  `/site.webmanifest`, now a server route with the store name, icon and color. Empty here; the current icons stay.
+- Neutral defaults: the icons in `public/` and `config/storefront-presentation.json` carry no store. The ELcomputer
+  icons and homepage copy moved to `deployments/elcomputer/overlay/`; `build-release97.sh` copies the overlay in
+  before the build. Live icons are byte-identical and the homepage title is unchanged.
+- Public AI text (`/llms.txt`, `/ai/index.md`) uses the store's own description instead of a fixed "sells computers
+  and electronics online in Egypt".
+- Cookie and storage names carry no store name (`store-…`); old values move once (theme, language, chat, saved
+  commands). Stored identifiers kept on purpose are listed in `docs/store-brand.md` (after-sales value, catalog file
+  version, Daftra directions, checkout recovery and visitor cookies); a guard test fails on any other store name in
+  app code, `public/`, `config/` or i18n text.
+- Not in this release: the plan's one-line returning-customer note and the terms line at signup (copy; moved to
+  R8-4, so no terms page is assumed).
+Contract: `docs/store-brand.md` (app repo).
+
+**Evidence.** Local: typecheck and build passed; `r8-store-brand` 11/11. Regression set first run 742 pass / 23 fail:
+11 new failures from a missing `common.store` text key and a missing `useStoreName` stub in a test harness; after the
+fix those files pass 56/56, and the other 12 are the old failures (one fewer than R8-2). Extra set of 47 files that
+load the changed code: no new failures against the live commit `00855bf` (47 old failures there). Native rehearsal
+(`rehearse-e437.mjs`): function, policy and site column fingerprints and the operator checks passed. Release:
+`CURRENT_APP_ASSETS_MERGED_PASS` (20067 entries); `COMPILED_RETAINED_ARTIFACT_PASS` (18594 assets, 19 API checks);
+preflight 14:33:35 UTC; `E437_INSTALLED` 14:36:16 (schema 165, one restart, pause 5.9 s, no provider calls); verify
+`E437_AWAITING_NATURAL_MON` 14:36:32 (`MIGRATED_SCHEMA165`), `E437_INSTALLED_NATURAL_MON_PASS` 14:45:06. Live without
+sign-in: home, `/ar`, `/login` and `/dashboard/login` answer 200; admin routes answer 401; the system reset preview is
+still held (403); `/site.webmanifest` comes from the route (name ELcomputer, the same icons); the icons match
+release96 byte for byte; the home title is "PC accessories and gaming gear | ELcomputer"; the login kicker reads
+"ELcomputer account"; `/llms.txt` opens with the store's description. The owner's signed-in check is open.
+
+**Rollback.** Point `current` at release96 `8f14bd3d9d2a7fcc` and restart; the database can stay at 165 (release96
+ignores `brand_color` and `store_icon_url`). After a rollback, theme and language choices reset once (release97 moved
+them to the new cookie names). **Next:** MARKET-01a currency and locale (one migration) after the owner's words.
+Next migration release copies `make-release97.py`, `build-release97.sh` (with the overlay step) and
+`rehearse-e437.mjs`; an app-only release copies `make-release95.py` with predecessor `810f8f51438f3b0c`, base
+`39a7599`, schema 165, and must add the overlay step (without it the retained-asset check refuses the changed icons).
+READ-REGISTRY-01: branch `read-registry` (`7d31409`, `e500798`; local, not merged) classifies all 114 admin GET routes
+in the Nginx registry (98 allow, 16 hold); not used live.
+
+# LEGACY-WALLET-01 (W2) — STORE WALLET AT CHECKOUT IS ALREADY ON; THERE IS NO SWITCH — 29 November 2026
+
+Owner: "enable the wallet pay for customers if they have a balance." Checked read-only. Nothing was changed.
+
+**How it works (E397/E398, live since release58).** The store wallet has no on/off setting.
+- Checkout shows "Use wallet balance" to a signed-in customer with an available balance above zero
+  (balance minus open card holds). It shows for cash on delivery, card and Apple Pay (Apple Pay is sent as card).
+- It starts unticked. The customer ticks it. Preorder carts never use it.
+- `site_settings.wallet_payment_coverage` (Settings > Payment methods > What the wallet can pay) sets what it pays:
+  `products` here. The chosen method pays the rest: delivery, the cash fee, and at least 5 EGP on card or 1 EGP on cash.
+- The database accepts it only for untracked stock (cash), or untracked or awaiting stock (card). This store has
+  stock tracking off. With tracking on, in-stock items (`ready`) are refused, so other deployments cannot use it.
+- `wallet-switch-e399` is a different feature: Paymob mobile wallets (Vodafone Cash and others), still closed and
+  waiting for an online UIG ID (PAY-WALLET-01). It does not touch the store wallet.
+
+**Evidence, 29 Nov 2026 (read-only, or rolled back).** Scripts: `../wallet-checkout-check-20261129/` (private).
+- Live database: schema 164 (latest `20261129100000`); `inventory_tracking_required` false, `erp_mode` daftra,
+  cash and card on, coverage `products`. `public.customer_wallet()` runs for `authenticated`, not `anon`.
+  `private.checkout_review` calls `checkout_review_wallet`.
+- Wallets: 14 with a balance, 1,169 EGP in all (13 old-site openings of 1,069 EGP; one staff credit of 100 EGP,
+  26 Nov). No holds. No order has used the wallet yet.
+- Quote rehearsal on live inside a transaction that rolled back (`sim-wallet-quote.mjs`; quotes only, fake contact
+  details): one 4,500 EGP item and a 200 EGP balance quoted 4,392 with cash (200 from the wallet, fee 22 on the rest)
+  and 4,370 with card (200 from the wallet). Without the wallet: 4,593 and 4,570.
+- The live checkout script `_nuxt/CcMW8dmR.js` matches release96's build (sha256 `c74a1b038d49f065…`) and holds the
+  wallet request. The browser reads the balance from Supabase directly, so no proxy rule applies.
+- Not done: a signed-in look at checkout. No staff or owner account has a balance; customer accounts were not used.
+
+**Open (owner).** WALLET-DEFAULT-01: tick "Use wallet balance" by default when a customer has a balance (app-only
+release, needs the owner's words). Coverage can move to products and delivery, or everything, in Settings > Payment
+methods with no release. WALLET-TRACKED-01 (portability): allow `ready` stock for deployments with tracking on.
+No rollback needed.
 
 # E436 — SYSTEM RESET COVERAGE AND ONE STORE TIME ZONE (DASH-R8-2), LIVE as release96 8f14bd3d9d2a7fcc (one migration, schema 164) — 29 November 2026
 
@@ -85,7 +168,7 @@ redirects to `/dashboard/login?redirect=/dashboard/orders`. The owner's signed-i
 (RESET-COVERAGE-01, STORE-TZ-01 and the read registry; one migration) after the owner's words. Next app-only release
 copies `make-release95.py` (predecessor `b42d7541092c146b`, base `312403f`).
 
-# DASH-R8 PLAN — STABILITY, BRAND, MARKET AND SCREENS (owner-approved order; R8-1 live as E435, R8-2 as E436) — 28 November 2026
+# DASH-R8 PLAN — STABILITY, BRAND, MARKET AND SCREENS (owner-approved order; R8-1 live as E435, R8-2 as E436, R8-3 as E437) — 28 November 2026
 
 Owner: "plan me enhancements and updates for the current dashboard … no AI captions … stable … work whenever I upload
 it with a new brand name". Choices: full portability (brand **and** market), the side menu as the only navigation,

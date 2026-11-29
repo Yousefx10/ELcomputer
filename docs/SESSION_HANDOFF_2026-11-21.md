@@ -1,6 +1,6 @@
 # Session handoff — 21 November 2026
 
-Read this first in a new conversation. It covers the sessions of 15–26 November 2026 (E411 to E436) and
+Read this first in a new conversation. It covers the sessions of 15–26 November 2026 (E411 to E437) and
 everything still open. The next work is the DASH-R8 plan (28 Nov, section 4). Older history stays in [the main handoff](HANDOFF_2026-11-09.md), the
 [master roadmap](ELCOMPUTER_MASTER_ROADMAP.md), `PROJECT_STATE.md` and `CODEX_HANDOFF.md`.
 
@@ -11,10 +11,10 @@ This repository is **public**. Server access, keys and other private details are
 
 | Item | Value |
 |---|---|
-| App release | `8f14bd3d9d2a7fcc` (release96, E436), installed 29 Nov 10:02 UTC |
-| Source | `00855bf` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
-| Database schema | 164, latest migration `20261129100000_reset_coverage_store_timezone` (E436) |
-| Rollback | point `current` at release95 `b42d7541092c146b` and restart (database can stay at 164) (database stays at 163); E428's database steps are in `docs/staff-two-step.md` (app repo) |
+| App release | `810f8f51438f3b0c` (release97, E437), installed 29 Nov 14:36 UTC |
+| Source | `39a7599` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
+| Database schema | 165, latest migration `20261129200000_store_brand` (E437) |
+| Rollback | point `current` at release96 `8f14bd3d9d2a7fcc` and restart (database can stay at 165); E428's database steps are in `docs/staff-two-step.md` (app repo) |
 | Docs branch | `claude/handoffs-20261108` in this checkout (local, not pushed) |
 | Server drop-ins added this session | `zz-shutdown.conf` (`NITRO_SHUTDOWN_TIMEOUT=5000`), `zz-google-signin.conf` (Google client ID) |
 | Monitor | WARNING with the usual payment-verification exceptions; no critical alerts |
@@ -38,6 +38,7 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 | E421 | release81 `5f5dd7fd92b64836` (schema 161) | DASH-R7D: order History, orders export, customer delete check, Returns and claims on the kit |
 | E422 | release82 `6b9360355b9e4ad6` (schema 162) | DASH-R7E: Customers rankings, customer page, notes, abandoned carts, Inbox (proxy fix in E423) |
 | E423 | release83 `b43be739c852327a` | Customer routes fix: customer page, notes, carts and Disable/Delete on `/api/admin-customers` |
+| E437 | release97 `810f8f51438f3b0c` (schema 165) | Store name everywhere, brand color and store icon settings, neutral icons and copy (DASH-R8-3) |
 | E436 | release96 `8f14bd3d9d2a7fcc` (schema 164) | System reset knows every table, Full works again; one store time zone (DASH-R8-2) |
 | E435 | release95 `b42d7541092c146b` | Dashboard stability fixes: wallet amounts, lists, staff sign-in, menu permissions, coupons (DASH-R8-1) |
 | E434 | release94 `027dabd7f5fad28c` | Left/right rename fixes: review message, footer text mapping, media preview (TEXT-RTL-01) |
@@ -96,13 +97,17 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 8. Optional: Google brand verification, so Google shows the store name and logo.
 9. Older, still open: Paymob mobile wallets wait for an online UIG integration ID; Apple Pay needs the
    Apple merchant setup (see memory notes and the roadmap).
+10. Store wallet at checkout (29 Nov): already on, no switch exists (roadmap LEGACY-WALLET-01 W2 entry).
+    Customers with a balance tick "Use wallet balance" with cash, card or Apple Pay; it pays products only.
+    Owner choices: tick it by default (WALLET-DEFAULT-01, app-only release), or widen what it pays in
+    Settings > Payment methods > What the wallet can pay.
 
 ## 4. Next development
 
 **Now (28 Nov): the DASH-R8 plan.** [DASHBOARD_R8_PLAN_2026-11-28.md](DASHBOARD_R8_PLAN_2026-11-28.md) sets the order
 the owner approved: R8-1 stability fixes, R8-2 reset coverage and one store time zone, R8-3 brand (includes
 AUTH-BRAND-01), MARKET-01a–c (currency, phones, regions, provider region, new-store setup), R8-4 copy, R8-5 navigation
-(side menu only), then R8-6 to R8-9 screens. Each release needs the owner's words. R8-1 is live as E435 and R8-2 as E436. Next: R8-3.
+(side menu only), then R8-6 to R8-9 screens. Each release needs the owner's words. R8-1 is live as E435, R8-2 as E436 and R8-3 as E437. Next: MARKET-01a.
 
 **R8-1 status (28 Nov): live as E435**, release95 `b42d7541092c146b` (commit `312403f`, app only, schema 163),
 installed 19:56:27 UTC; verifies 19:56:45 and 20:06:55 passed. Local: `dashboard-stability` 14/14; regression set 745 pass /
@@ -116,10 +121,20 @@ read registry lists 80 of 114 admin GET routes; not used live). Next: R8-3 after
 release copies `make-release96.py` and `rehearse-e436.mjs`; next app-only release copies `make-release95.py` with
 predecessor `8f14bd3d9d2a7fcc`, base `00855bf`, schema 164.
 
+**R8-3 status (29 Nov): live as E437**, release97 `810f8f51438f3b0c` (commit `39a7599`, one migration, schema 165),
+installed 14:36:16 UTC; verifies 14:36:32 and 14:45:06 passed. The store name reaches the login, cart, messages,
+after-sales, emails, bills and Daftra notes; Settings > Store details has Brand color and Store icon (both empty here).
+The ELcomputer icons and homepage copy live in `deployments/elcomputer/overlay/` and the build copies them in.
+`r8-store-brand` 11/11; no new failures. Contract: `docs/store-brand.md` (app repo). Owner check: open Settings >
+Store details (Brand color, Store icon), the customer login and the cart. Next: MARKET-01a after the owner's words.
+Next migration release copies `make-release97.py`, `build-release97.sh` (overlay step) and `rehearse-e437.mjs`; an
+app-only release copies `make-release95.py` (predecessor `810f8f51438f3b0c`, base `39a7599`, schema 165) plus the
+overlay step. READ-REGISTRY-01 is on branch `read-registry` (`e500798`, not merged; Nginx only).
+
 **Now (26 Nov, after E434).** The owner plans the next fixes in a new conversation. Open items by ID (details in the
 roadmap's 23 Nov review list):
-- AUTH-BRAND-01: the login page and cart hard-code the store name; use the store name, the brand colour on submit,
-  a one-line returning-customer note and a terms line at signup.
+- AUTH-BRAND-01: done in E437 (store name and brand color on the login page and cart). The one-line
+  returning-customer note and the terms line at signup moved to R8-4.
 - STAFF-LOGIN-01, the rest: an own address for the staff login, with its own image and welcome line.
 - RESET-COVERAGE-01: system reset must cover the newer tables and functions (item 4 below).
 - PDC-UNCERTAIN-01 follow-up and DAFTRA-PDF-01 (items 3 and 5 below).
@@ -141,7 +156,7 @@ E433 one pager, E434 rename fixes. The older numbered notes below are kept for h
    `dashboard-access` 1, `dashboard-reads` 1, `daftra-erp-database` 2, `quick-setup-progress` 1,
    `system-reset-compatibility` 8, `system-reset-database` 12; `private-packing-videos` needs ffmpeg.
 7. Unknown until the first real card cancel: whether Daftra deletes an invoice that still has a payment.
-8. The wallet switch (`wallet-switch-e399`) must read the current release and expect schema 162 before its next use.
+8. The wallet switch (`wallet-switch-e399`) is for Paymob mobile wallets only, not the store wallet. Before its next use it must read the current release (release96 on 29 Nov) and expect schema 164.
 9. Delivered SMS/email: done in E419 (on). PDC booking recovery: done in E419 (PDC-UNCERTAIN-01 follow-up).
 11. DASH-R7D: done in E421. Give "Export orders" to staff who need it (Team). Status history starts 21 Nov 20:49 UTC.
 10. Bundles: done in E420. The owner creates the first bundles; Paymob email drafted (wallets, valU, Pixel card and Apple Pay).

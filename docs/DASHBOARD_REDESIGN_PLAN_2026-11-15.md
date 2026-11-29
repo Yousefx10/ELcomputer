@@ -404,4 +404,5 @@ The owner asked for a stable Dashboard with no AI captions that works under any 
 [DASHBOARD_R8_PLAN_2026-11-28.md](DASHBOARD_R8_PLAN_2026-11-28.md): R8-1 stability, R8-2 reset coverage and store time
 zone, R8-3 brand, MARKET-01a–c, R8-4 copy, R8-5 navigation, R8-6 to R8-9 screens. AUTH-BRAND-01 is part of R8-3 and
 RESET-COVERAGE-01 part of R8-2. R8-1 (stability fixes) is live as E435, release95 `b42d7541092c146b` (28 Nov). R8-2 (reset coverage, store time zone) is
-live as E436, release96 `8f14bd3d9d2a7fcc` (29 Nov).
+live as E436, release96 `8f14bd3d9d2a7fcc` (29 Nov). R8-3 (store brand) is live as E437, release97
+`810f8f51438f3b0c` (29 Nov).

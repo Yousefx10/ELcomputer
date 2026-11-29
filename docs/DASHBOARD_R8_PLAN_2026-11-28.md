@@ -125,6 +125,11 @@ probe found the live proxy correct; the Nginx registry update is left as READ-RE
   (read-only probe: 401 reaches the app, 403 "Unavailable" is the proxy). Fix the registry or the proxy.
 
 ### 3. R8-3 Brand — one migration, M (AUTH-BRAND-01 and more)
+
+**R8-3 status (29 Nov): live as E437**, release97 `810f8f51438f3b0c` (commit `39a7599`, schema 165); verifies 14:36:32
+and 14:45:06 passed. Done as planned, except the customer-login copy (one returning-customer line, terms line at signup),
+moved to R8-4. The ELcomputer hero copy and icons went to `deployments/elcomputer/overlay/`, copied in by the build.
+Kept on purpose: stored identifiers listed in the app repo's `docs/store-brand.md`.
 - Every leak reads `site_name` (login, cart, account inbox, packing sender, after-sales states, shipping-payer label,
   Daftra notes). i18n strings take `{store}`.
 - Email `brand_name` and bill `seller_name` fall back to `site_name`.
