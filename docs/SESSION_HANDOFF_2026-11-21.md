@@ -1,6 +1,6 @@
 # Session handoff — 21 November 2026
 
-Read this first in a new conversation. It covers the sessions of 15–26 November 2026 (E411 to E437) and
+Read this first in a new conversation. It covers the sessions of 15–30 November 2026 (E411 to E439) and
 everything still open. The next work is the DASH-R8 plan (28 Nov, section 4). Older history stays in [the main handoff](HANDOFF_2026-11-09.md), the
 [master roadmap](ELCOMPUTER_MASTER_ROADMAP.md), `PROJECT_STATE.md` and `CODEX_HANDOFF.md`.
 
@@ -11,10 +11,10 @@ This repository is **public**. Server access, keys and other private details are
 
 | Item | Value |
 |---|---|
-| App release | `810f8f51438f3b0c` (release97, E437), installed 29 Nov 14:36 UTC |
-| Source | `39a7599` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
-| Database schema | 165, latest migration `20261129200000_store_brand` (E437) |
-| Rollback | point `current` at release96 `8f14bd3d9d2a7fcc` and restart (database can stay at 165); E428's database steps are in `docs/staff-two-step.md` (app repo) |
+| App release | `44964919dfe245b5` (release99, E439, one migration), installed 30 Nov 09:56 UTC |
+| Source | `80ca9d8` on `product-modern` in `../product-modern-20261107/source` (local, not pushed) |
+| Database schema | 166, latest migration `20261130100000_store_market` (E439) |
+| Rollback | point `current` at release98 `2e65522e009ed7cd` and restart (the database can stay at 166); E428's database steps are in `docs/staff-two-step.md` (app repo) |
 | Docs branch | `claude/handoffs-20261108` in this checkout (local, not pushed) |
 | Server drop-ins added this session | `zz-shutdown.conf` (`NITRO_SHUTDOWN_TIMEOUT=5000`), `zz-google-signin.conf` (Google client ID) |
 | Monitor | WARNING with the usual payment-verification exceptions; no critical alerts |
@@ -38,6 +38,8 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 | E421 | release81 `5f5dd7fd92b64836` (schema 161) | DASH-R7D: order History, orders export, customer delete check, Returns and claims on the kit |
 | E422 | release82 `6b9360355b9e4ad6` (schema 162) | DASH-R7E: Customers rankings, customer page, notes, abandoned carts, Inbox (proxy fix in E423) |
 | E423 | release83 `b43be739c852327a` | Customer routes fix: customer page, notes, carts and Disable/Delete on `/api/admin-customers` |
+| E439 | release99 `44964919dfe245b5` (schema 166) | Store currency and country settings, locked after the first order; one money formatter (MARKET-01a) |
+| E438 | release98 `2e65522e009ed7cd` (app only) | Store wallet, discount code and checkout errors show on phones in Modern checkout (WALLET-MOBILE-01) |
 | E437 | release97 `810f8f51438f3b0c` (schema 165) | Store name everywhere, brand color and store icon settings, neutral icons and copy (DASH-R8-3) |
 | E436 | release96 `8f14bd3d9d2a7fcc` (schema 164) | System reset knows every table, Full works again; one store time zone (DASH-R8-2) |
 | E435 | release95 `b42d7541092c146b` | Dashboard stability fixes: wallet amounts, lists, staff sign-in, menu permissions, coupons (DASH-R8-1) |
@@ -97,7 +99,9 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 8. Optional: Google brand verification, so Google shows the store name and logo.
 9. Older, still open: Paymob mobile wallets wait for an online UIG integration ID; Apple Pay needs the
    Apple merchant setup (see memory notes and the roadmap).
-10. Store wallet at checkout (29 Nov): already on, no switch exists (roadmap LEGACY-WALLET-01 W2 entry).
+10. Store wallet at checkout (29 Nov): Modern checkout hid it below 1024 px, with the discount code and quote
+    errors (WALLET-MOBILE-01). Fixed in E438 (release98): the option sits in the Payment step at every width.
+    Owner check: on a phone, sign in as a customer with a balance and open checkout. No switch exists.
     Customers with a balance tick "Use wallet balance" with cash, card or Apple Pay; it pays products only.
     Owner choices: tick it by default (WALLET-DEFAULT-01, app-only release), or widen what it pays in
     Settings > Payment methods > What the wallet can pay.
@@ -107,7 +111,7 @@ Nothing from this session is pushed. Pushing needs the owner to ask.
 **Now (28 Nov): the DASH-R8 plan.** [DASHBOARD_R8_PLAN_2026-11-28.md](DASHBOARD_R8_PLAN_2026-11-28.md) sets the order
 the owner approved: R8-1 stability fixes, R8-2 reset coverage and one store time zone, R8-3 brand (includes
 AUTH-BRAND-01), MARKET-01a–c (currency, phones, regions, provider region, new-store setup), R8-4 copy, R8-5 navigation
-(side menu only), then R8-6 to R8-9 screens. Each release needs the owner's words. R8-1 is live as E435, R8-2 as E436 and R8-3 as E437. Next: MARKET-01a.
+(side menu only), then R8-6 to R8-9 screens. Each release needs the owner's words. R8-1 is live as E435, R8-2 as E436, R8-3 as E437 and MARKET-01a as E439. Next: MARKET-01b.
 
 **R8-1 status (28 Nov): live as E435**, release95 `b42d7541092c146b` (commit `312403f`, app only, schema 163),
 installed 19:56:27 UTC; verifies 19:56:45 and 20:06:55 passed. Local: `dashboard-stability` 14/14; regression set 745 pass /
@@ -128,8 +132,18 @@ The ELcomputer icons and homepage copy live in `deployments/elcomputer/overlay/`
 `r8-store-brand` 11/11; no new failures. Contract: `docs/store-brand.md` (app repo). Owner check: open Settings >
 Store details (Brand color, Store icon), the customer login and the cart. Next: MARKET-01a after the owner's words.
 Next migration release copies `make-release97.py`, `build-release97.sh` (overlay step) and `rehearse-e437.mjs`; an
-app-only release copies `make-release95.py` (predecessor `810f8f51438f3b0c`, base `39a7599`, schema 165) plus the
-overlay step. READ-REGISTRY-01 is on branch `read-registry` (`e500798`, not merged; Nginx only).
+app-only release copies `make-release98.py` and `build-release98.sh` (predecessor `2e65522e009ed7cd`, base `ae68b9b`,
+schema 165; E438, overlay step included). READ-REGISTRY-01 is on branch `read-registry` (`e500798`, not merged; Nginx only).
+
+**MARKET-01a status (30 Nov): live as E439**, release99 `44964919dfe245b5` (commit `80ca9d8`, one migration, schema
+166), installed 09:56:39 UTC; verifies 09:56:49 and 10:04:30 passed. Settings > Store details has Currency and Country
+(EGP and EG here); both lock after the first order. 26 database functions use the store currency; one money
+formatter serves the storefront, Dashboard, emails, bills, Daftra, Meta and JSON-LD. Paymob, Vodafone SMS and PDC
+keep EGP (provider currency). Prices look the same; four Arabic date spots now use Latin digits. `market-currency`
+6/6; full suite with no new failures against `ae68b9b`. Contract: `docs/store-market.md` (app repo). Owner check:
+Settings > Store details and one order email. Next: MARKET-01b after the owner's words. Next migration release
+copies `make-release99.py`, `build-release99.sh` and `rehearse-e439.mjs`; an app-only release copies
+`make-release98.py` and `build-release98.sh` with predecessor `44964919dfe245b5`, base `80ca9d8`, schema 166.
 
 **Now (26 Nov, after E434).** The owner plans the next fixes in a new conversation. Open items by ID (details in the
 roadmap's 23 Nov review list):
@@ -163,7 +177,15 @@ E433 one pager, E434 rename fixes. The older numbered notes below are kept for h
 
 ## 5. How releases work
 
-**Latest pattern (26 Nov).** App-only: copy `release-tools/make-release94.py` and `build-release94.sh` as release95
+**Latest migration release (30 Nov): E439.** Copy `release-tools/make-release99.py`, `build-release99.sh` and
+`rehearse-e439.mjs` (predecessor `44964919dfe245b5`, base `80ca9d8`, previous artifact `release99/artifact`,
+schema 166; ANCHORS check the live function text; run the rehearsal from the app worktree before apply).
+
+**Latest app-only release (29 Nov): E438.** Copy `release-tools/make-release98.py` and `build-release98.sh`
+(now with predecessor `44964919dfe245b5`, base `80ca9d8`, previous artifact `release99/artifact`, schema 166; the build copies
+`deployments/elcomputer/overlay`). Then the steps below.
+
+**Older pattern (26 Nov).** App-only: copy `release-tools/make-release94.py` and `build-release94.sh` as release95
 (predecessor `027dabd7f5fad28c`, base `3108195`, previous artifact `release94/artifact`, schema 163); then
 `build-release95.sh <commit>`, `qualify.mjs run first`, and `operator.mjs prepare`, `check`,
 `approve '<owner words>'`, `apply` (once), `verify` twice. Migration releases copy `make-release88.py` and run
